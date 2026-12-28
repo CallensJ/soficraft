@@ -10,7 +10,6 @@ export interface Creation {
   title: string;
   description: string;
   materials: string;
-  univers?: string; // Ancien affichage, plus utilisé
   image: string;
   imageAlt: string;
   side: "left" | "right";

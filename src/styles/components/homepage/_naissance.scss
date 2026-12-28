@@ -352,11 +352,9 @@ $nuit: #1d1b18; // Brun presque noir, la nuit de l'atelier
 
 @keyframes arrivee {
     from {
-        opacity: 0;
         transform: translateY(20px);
     }
     to {
-        opacity: 1;
         transform: none;
     }
 }
