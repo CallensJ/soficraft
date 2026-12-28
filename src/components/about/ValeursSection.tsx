@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { prefersReducedMotion } from "../../lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -219,6 +220,8 @@ export default function ValeursSection() {
   const dotsRef = useRef<(HTMLSpanElement | null)[]>([]);
 
   useEffect(() => {
+    if (prefersReducedMotion()) return;
+
     const section = sectionRef.current;
     const track = trackRef.current;
     if (!section || !track) return;

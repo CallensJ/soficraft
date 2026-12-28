@@ -5,6 +5,7 @@ import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
+import { prefersReducedMotion } from "../../lib/motion";
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
 export default function HeroGallery() {
@@ -15,6 +16,8 @@ export default function HeroGallery() {
   const subtitleRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
+    if (prefersReducedMotion()) return;
+
     const hero = heroRef.current;
     const image = imageRef.current;
     const overlay = overlayRef.current;

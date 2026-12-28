@@ -4,6 +4,7 @@ import { useFormContext, Controller } from "react-hook-form";
 import { FormDataCommande } from "../FormWizard";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import { prefersReducedMotion } from "../../../lib/motion";
 
 // ============================================================================
 // TYPES
@@ -70,6 +71,8 @@ export default function Step2Materials() {
   // ──────────────────────────────────────────────────────────────────────
 
   useEffect(() => {
+    if (prefersReducedMotion()) return;
+
     const checkboxes = containerRef.current?.querySelectorAll(
       "[data-material-option]",
     ) as NodeListOf<HTMLElement>;
@@ -97,6 +100,8 @@ export default function Step2Materials() {
   // ──────────────────────────────────────────────────────────────────────
 
   useEffect(() => {
+    if (prefersReducedMotion()) return;
+
     const selectedElements = containerRef.current?.querySelectorAll(
       "[data-material-option].selected",
     ) as NodeListOf<HTMLElement>;

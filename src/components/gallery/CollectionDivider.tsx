@@ -3,6 +3,7 @@
 import { useRef, useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { prefersReducedMotion } from "../../lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -17,6 +18,8 @@ export default function CollectionDivider({
   const pathRef = useRef<SVGPathElement>(null);
 
   useEffect(() => {
+    if (prefersReducedMotion()) return;
+
     const divider = dividerRef.current;
     const path = pathRef.current;
 

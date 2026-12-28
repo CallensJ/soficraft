@@ -5,6 +5,7 @@ import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
+import { prefersReducedMotion } from "../../lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -81,6 +82,8 @@ export default function CollectionsSection() {
   const cardsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (prefersReducedMotion()) return;
+
     const section = sectionRef.current;
     const header = headerRef.current;
     const cardsContainer = cardsRef.current;
@@ -188,8 +191,6 @@ export default function CollectionsSection() {
             {/* Image placeholder */}
             <div className="collections__card-image">
               <div className="collections__card-image-inner">
-                {/*IMAGE PLACEHOLDER :*/}
-
                 <Image
                   src={`/images/collections/${collection.image ?? `${collection.id}.webp`}`}
                   alt={`Collection ${collection.title} SOFICRAFT`}
@@ -205,13 +206,6 @@ export default function CollectionsSection() {
                   </span>
                 </div>
               </div>
-
-              {/* Hover overlay */}
-              {/*<div className="collections__card-overlay">
-                <span className="collections__card-overlay-text">
-                  {collection.cta}
-                </span>
-              </div>*/}
             </div>
 
             {/* Contenu texte */}
@@ -220,7 +214,7 @@ export default function CollectionsSection() {
               <p className="collections__card-description">
                 {collection.description}
               </p>
-              {/*<Link href={collection.href} className="collections__card-cta">
+              <Link href={collection.href} className="collections__card-cta">
                 <span>{collection.cta}</span>
                 <svg
                   width="16"
@@ -236,7 +230,7 @@ export default function CollectionsSection() {
                   <line x1="5" y1="12" x2="19" y2="12" />
                   <polyline points="12 5 19 12 12 19" />
                 </svg>
-              </Link>*/}
+              </Link>
             </div>
           </article>
         ))}

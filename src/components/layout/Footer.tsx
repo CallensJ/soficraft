@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { prefersReducedMotion } from "../../lib/motion";
 
 // Register GSAP plugins
 if (typeof window !== "undefined") {
@@ -18,6 +19,8 @@ const Footer: React.FC = () => {
   const copyrightRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (prefersReducedMotion()) return;
+
     const ctx = gsap.context(() => {
       // Animation d'apparition du footer au scroll
       gsap.from(footerRef.current, {
@@ -227,9 +230,6 @@ const Footer: React.FC = () => {
               <span className="footer__social-text">Pinterest</span>
             </a>
           </div>
-          <a href="mailto:contact@soficraft.com" className="footer__email">
-            contact@soficraft.com
-          </a>
         </div>
       </div>
 

@@ -4,6 +4,7 @@ import { useRef, useEffect } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
+import { prefersReducedMotion } from "../../lib/motion";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -13,6 +14,8 @@ export default function GalleryTransition() {
   const phraseRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
+    if (prefersReducedMotion()) return;
+
     const section = sectionRef.current;
     const title = titleRef.current;
     const phrase = phraseRef.current;

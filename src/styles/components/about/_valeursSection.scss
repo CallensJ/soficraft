@@ -367,3 +367,28 @@
         z-index: 10;
     }
 }
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Animations réduites : panneaux empilés, sans défilement horizontal
+// ─────────────────────────────────────────────────────────────────────────────
+@media (prefers-reduced-motion: reduce) {
+    .valeurs__viewport {
+        height: auto;
+    }
+
+    .valeurs__track {
+        flex-direction: column;
+        width: 100%;
+        height: auto;
+    }
+
+    .valeurs__panneau {
+        width: 100%;
+        height: auto;
+    }
+
+    .valeurs__dots,
+    .valeurs__hint {
+        display: none;
+    }
+}

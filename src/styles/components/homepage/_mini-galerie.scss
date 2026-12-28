@@ -541,3 +541,22 @@
         opacity: 0.7;
     }
 }
+
+// ============================================================
+// Animations réduites : bande fixe, à faire défiler soi-même
+// ============================================================
+@media (prefers-reduced-motion: reduce) {
+    .mini-galerie__wrapper {
+        overflow-x: auto;
+        cursor: auto;
+
+        &::before,
+        &::after {
+            display: none;
+        }
+    }
+
+    .mini-galerie__track > [aria-hidden="true"] {
+        display: none;
+    }
+}

@@ -4,6 +4,7 @@ import { useFormContext, Controller } from "react-hook-form";
 import { FormDataCommande } from "../FormWizard";
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
+import { prefersReducedMotion } from "../../../lib/motion";
 
 // ============================================================================
 // TYPES
@@ -40,6 +41,8 @@ export default function Step3Inspirations() {
   // ──────────────────────────────────────────────────────────────────────
 
   useEffect(() => {
+    if (prefersReducedMotion()) return;
+
     const sections = containerRef.current?.querySelectorAll(
       "[data-inspiration-section]",
     ) as NodeListOf<HTMLElement>;
@@ -105,7 +108,7 @@ export default function Step3Inspirations() {
             `[data-preview-id="${newPreviews[newPreviews.length - 1]?.id}"]`,
           ) as HTMLElement;
 
-          if (newPreviewElement) {
+          if (newPreviewElement && !prefersReducedMotion()) {
             gsap.fromTo(
               newPreviewElement,
               {

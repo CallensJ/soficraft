@@ -41,8 +41,8 @@ $colors: (
 // ════════════════════════════════════════════════════════════════════════════
 
 // Font Families
-$font-primary: "Cormorant Garamond", serif; // Corps principal
-$font-secondary: "Imperial Script", cursive; // Titres élégants
+$font-primary: var(--font-cormorant), "Cormorant Garamond", serif; // Corps principal
+$font-secondary: var(--font-imperial), "Imperial Script", cursive; // Titres élégants
 $font-fallback:
     -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 

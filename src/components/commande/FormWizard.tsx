@@ -13,6 +13,7 @@ import Step1Thematic from "./steps/Step1Thematic";
 import Step2Materials from "./steps/Step2Materials";
 import Step3Inspirations from "./steps/Step3Inspirations";
 import Step4Coordinates from "./steps/Step4Coordinates";
+import { prefersReducedMotion } from "../../lib/motion";
 
 gsap.registerPlugin(ScrollToPlugin);
 
@@ -201,6 +202,8 @@ export default function FormWizard() {
   // ──────────────────────────────────────────────────────────────────────
 
   const animateStepTransition = (fromStep: number, toStep: number) => {
+    if (prefersReducedMotion()) return;
+
     const direction = toStep > fromStep ? 1 : -1;
     const formElement = document.querySelector("[data-form-step]");
 
@@ -245,7 +248,7 @@ export default function FormWizard() {
           y: formContainer,
           offsetY: 100,
         },
-        duration: 0.5,
+        duration: prefersReducedMotion() ? 0 : 0.5,
         ease: "power2.inOut",
       });
     }

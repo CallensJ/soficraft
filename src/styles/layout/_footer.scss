@@ -231,33 +231,6 @@
     display: inline;
 }
 
-.footer__email {
-    font-family: $font-primary;
-    font-weight: $fw-normal;
-    font-size: px-to-rem(14);
-    line-height: 1.6;
-    color: get-color("neutral-dark");
-    text-decoration: none;
-    margin-top: spacing(2);
-    display: inline-block;
-    transition: color 0.3s ease;
-
-    @include respond-to("lg") {
-        font-size: px-to-rem(16);
-    }
-
-    &:hover {
-        color: get-color("primary-dark");
-        text-decoration: underline;
-    }
-
-    &:focus-visible {
-        outline: 2px solid get-color("secondary-green");
-        outline-offset: 4px;
-        border-radius: 2px;
-    }
-}
-
 // ============================================================================
 // COPYRIGHT SECTION
 // ============================================================================

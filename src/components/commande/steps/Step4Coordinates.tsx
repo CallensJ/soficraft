@@ -4,6 +4,7 @@ import { useFormContext, Controller } from "react-hook-form";
 import { FormDataCommande } from "../FormWizard";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import { prefersReducedMotion } from "../../../lib/motion";
 
 // ============================================================================
 // STEP 4 COORDINATES COMPONENT
@@ -25,6 +26,8 @@ export default function Step4Coordinates() {
   // ──────────────────────────────────────────────────────────────────────
 
   useEffect(() => {
+    if (prefersReducedMotion()) return;
+
     const sections = containerRef.current?.querySelectorAll(
       "[data-coordinate-section]",
     ) as NodeListOf<HTMLElement>;
@@ -46,25 +49,6 @@ export default function Step4Coordinates() {
       );
     }
   }, []);
-
-  // ──────────────────────────────────────────────────────────────────────
-  // ANIMATION - Budget value update
-  // ──────────────────────────────────────────────────────────────────────
-
-  useEffect(() => {
-    const budgetDisplay = containerRef.current?.querySelector(
-      "[data-budget-display]",
-    ) as HTMLElement;
-
-    if (budgetDisplay) {
-      gsap.to(budgetDisplay, {
-        duration: 0.3,
-        textContent: `${budgetValue}€`,
-        snap: { textContent: 1 },
-        ease: "power2.out",
-      });
-    }
-  }, [budgetValue]);
 
   // ──────────────────────────────────────────────────────────────────────
   // RENDER
@@ -201,7 +185,6 @@ export default function Step4Coordinates() {
           <div className="step-4-coordinates__budget-display">
             <span
               className="step-4-coordinates__budget-value"
-              data-budget-display
             >
               {budgetValue}€
             </span>

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { prefersReducedMotion } from "../../lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -83,16 +84,14 @@ export default function Navbar() {
         },
         "-=0.3",
       )
-      .from(
+      .fromTo(
         overlay.querySelector(".nav__overlay-cta"),
-        {
-          y: 30,
-          opacity: 0,
-          duration: 0.5,
-          ease: "power3.out",
-        },
+        { y: 30, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.5, ease: "power3.out" },
         "-=0.3",
       );
+
+    if (prefersReducedMotion()) tl.timeScale(100);
 
     timelineRef.current = tl;
 
@@ -125,13 +124,29 @@ export default function Navbar() {
     }
   };
 
+  // Échap ferme le menu et rend le focus au bouton
+  useEffect(() => {
+    if (!isMenuOpen) return;
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      timelineRef.current?.reverse();
+      document.body.style.overflow = "";
+      setIsMenuOpen(false);
+      hamburgerRef.current?.focus();
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isMenuOpen]);
+
   // ----------------------------------------------------------
   // RENDER
   // ----------------------------------------------------------
   return (
     <header
       ref={headerRef}
-      className={`header${hasLightHero ? " header--light-hero" : ""}`}
+      className={`header${hasLightHero ? " header--light-hero" : ""}${isMenuOpen ? " header--menu-open" : ""}`}
     >
       <nav className="nav" aria-label="Navigation principale">
         <div className="nav__container">
@@ -177,7 +192,7 @@ export default function Navbar() {
         ref={menuOverlayRef}
         id="mobile-menu"
         className="nav__overlay"
-        aria-hidden={!isMenuOpen}
+        inert={!isMenuOpen}
       >
         <ul ref={menuLinksRef} className="nav__overlay-links" role="menu">
           {navLinks.map((link) => (
@@ -194,13 +209,15 @@ export default function Navbar() {
           ))}
         </ul>
 
-        <Link
-          href="/commande"
-          className="nav__overlay-cta btn btn-primary btn-lg"
-          onClick={closeMenu}
-        >
-          Commander sur-mesure
-        </Link>
+        <div className="nav__overlay-cta">
+          <Link
+            href="/commande"
+            className="btn btn-primary btn-lg"
+            onClick={closeMenu}
+          >
+            Commander sur-mesure
+          </Link>
+        </div>
       </div>
     </header>
   );

@@ -4,6 +4,7 @@ import { useFormContext, Controller } from "react-hook-form";
 import { FormDataCommande } from "../FormWizard";
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import { prefersReducedMotion } from "../../../lib/motion";
 
 // ============================================================================
 // TYPES
@@ -62,6 +63,8 @@ export default function Step1Thematic() {
   // ──────────────────────────────────────────────────────────────────────
 
   useEffect(() => {
+    if (prefersReducedMotion()) return;
+
     const options = containerRef.current?.querySelectorAll(
       "[data-thematic-option]",
     ) as NodeListOf<HTMLElement>;

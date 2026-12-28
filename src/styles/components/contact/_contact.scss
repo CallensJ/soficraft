@@ -119,10 +119,6 @@
     @include respond-to('md') {
       grid-template-columns: repeat(2, 1fr);
     }
-
-    @include respond-to('lg') {
-      grid-template-columns: repeat(3, 1fr);
-    }
   }
 
   // Card
@@ -135,16 +131,7 @@
     gap: $space-md;
     @include transition(transform, $duration-normal);
 
-    // Asymmetric tilt on middle card
-    &--middle {
-      transform: rotate(-0.5deg);
-
-      &:hover {
-        transform: rotate(0deg) translateY(-4px);
-      }
-    }
-
-    &:not(&--middle):hover {
+    &:hover {
       transform: translateY(-4px);
     }
   }

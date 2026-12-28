@@ -230,38 +230,6 @@
         }
     }
 
-    // ---- Hover overlay ----
-    &__card-overlay {
-        position: absolute;
-        inset: 0;
-        background-color: rgba(
-            $color-primary-dark,
-            0.75
-        ); // Marron Moyen semi-transparent
-        @include flex-center;
-        opacity: 0;
-        transition: opacity $transition-normal;
-
-        .collections__card:hover & {
-            opacity: 1;
-        }
-    }
-
-    &__card-overlay-text {
-        font-family: $font-primary;
-        font-size: $fs-base;
-        font-weight: $fw-semibold;
-        color: $color-neutral-light;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        transform: translateY(10px);
-        transition: transform $transition-normal;
-
-        .collections__card:hover & {
-            transform: translateY(0);
-        }
-    }
-
     // ---- Contenu texte ----
     &__card-content {
         padding: $space-lg;
@@ -308,6 +276,14 @@
         transition:
             color $transition-normal,
             gap $transition-normal;
+
+        // Toute la carte est cliquable
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
 
         &:hover {
             color: $color-neutral-light;

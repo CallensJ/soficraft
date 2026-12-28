@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import { prefersReducedMotion } from "../../lib/motion";
 
 // ============================================================================
 // TYPES
@@ -28,6 +29,8 @@ export default function StepIndicator({
   // ──────────────────────────────────────────────────────────────────────
 
   useEffect(() => {
+    if (prefersReducedMotion()) return;
+
     if (progressBarRef.current) {
       const progressPercentage = (currentStep / totalSteps) * 100;
 
@@ -44,6 +47,8 @@ export default function StepIndicator({
   // ──────────────────────────────────────────────────────────────────────
 
   useEffect(() => {
+    if (prefersReducedMotion()) return;
+
     const stepNumberElement = containerRef.current?.querySelector(
       "[data-step-number]",
     ) as HTMLElement;

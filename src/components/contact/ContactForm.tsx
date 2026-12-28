@@ -7,6 +7,7 @@ import { z } from "zod";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Link from "next/link";
+import { prefersReducedMotion } from "../../lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -104,6 +105,8 @@ export default function ContactForm() {
 
   // GSAP: reveal form fields on scroll
   useEffect(() => {
+    if (prefersReducedMotion()) return;
+
     const form = formRef.current;
     if (!form) return;
 
@@ -131,6 +134,8 @@ export default function ContactForm() {
     if (!submitted || !successRef.current) return;
     // Le formulaire disparaît : on ramène le message à l'écran
     successRef.current.scrollIntoView({ block: "center" });
+    if (prefersReducedMotion()) return;
+
     gsap.fromTo(
       successRef.current,
       { opacity: 0, y: 20 },
@@ -141,6 +146,10 @@ export default function ContactForm() {
   const showSuccess = () => {
     const form = formRef.current;
     if (!form) return;
+    if (prefersReducedMotion()) {
+      setSubmitted(true);
+      return;
+    }
 
     gsap.to(form, {
       opacity: 0,

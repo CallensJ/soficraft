@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import { BijouxType, collectionCeltique, collectionLunaire, collectionElementaire } from "../../data/gallery-data";
 import CollectionSection from "./CollectionSection";
+import { prefersReducedMotion } from "../../lib/motion";
 
 gsap.registerPlugin(ScrollToPlugin);
 
@@ -30,7 +31,7 @@ export default function GalleryClientWrapper() {
 
       gsap.to(window, {
         scrollTo: { y: target, offsetY: 100 },
-        duration: 1.2,
+        duration: prefersReducedMotion() ? 0 : 1.2,
         ease: "power3.out",
       });
     }, 600);

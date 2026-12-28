@@ -1,11 +1,14 @@
 "use client";
 
 import { ReactLenis, useLenis } from "lenis/react";
-import { useEffect } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { prefersReducedMotion } from "../lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
+
+const noSubscribe = () => () => {};
 gsap.ticker.lagSmoothing(0);
 
 /**
@@ -30,13 +33,19 @@ export default function SmoothScroll({
 }: {
   children: React.ReactNode;
 }) {
+  const reduced = useSyncExternalStore(
+    noSubscribe,
+    prefersReducedMotion,
+    () => false,
+  );
+
   return (
     <ReactLenis
       root
       options={{
         lerp: 0.1,
         duration: 1.5,
-        smoothWheel: true,
+        smoothWheel: !reduced,
       }}
     >
       <ScrollTriggerSync />

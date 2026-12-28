@@ -5,6 +5,7 @@ import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
+import { prefersReducedMotion } from "../../lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -31,6 +32,8 @@ export default function UniversSection() {
   const [ctaPosition, setCtaPosition] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
+    if (prefersReducedMotion()) return;
+
     const section = sectionRef.current;
     const container = containerRef.current;
     const textCol = textColumnRef.current;
@@ -364,6 +367,8 @@ export default function UniversSection() {
   // MAGNETIC CTA — Mouse tracking effect
   // ═══════════════════════════════════════════════════════════════
   useEffect(() => {
+    if (prefersReducedMotion()) return;
+
     const cta = ctaRef.current;
     if (!cta) return;
 

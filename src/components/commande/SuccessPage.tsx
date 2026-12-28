@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import Link from "next/link";
+import { prefersReducedMotion } from "../../lib/motion";
 
 // ============================================================================
 // SUCCESS PAGE COMPONENT
@@ -17,6 +18,8 @@ export default function SuccessPage() {
   // ──────────────────────────────────────────────────────────────────────
 
   useEffect(() => {
+    if (prefersReducedMotion()) return;
+
     const timeline = gsap.timeline();
 
     // Checkmark animation

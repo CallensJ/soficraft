@@ -44,7 +44,10 @@
 // HEADER — Variante fond clair (ex. page /a-propos)
 // Actif uniquement avant le scroll (le --scrolled reprend le dessus)
 // ----------------------------------------------------------
-.header--light-hero:not(.header--scrolled) {
+.header--light-hero:not(.header--scrolled):not(.header--menu-open) {
+    // Fond clair : le menu reste lisible par-dessus le portrait
+    background-color: rgba($color-neutral-bg, 0.92);
+
     .nav__logo {
         color: $color-neutral-dark;
 

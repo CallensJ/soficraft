@@ -332,7 +332,7 @@ $glow-gold: rgba(201, 165, 116, 0.4);
                 color.adjust($copper-primary, $lightness: 8%) 50%,
                 $copper-primary 100%
             );
-            color: #ffffff;
+            color: $color-neutral-dark;
             border: 2px solid color.adjust($copper-primary, $lightness: 12%);
             box-shadow:
                 0 4px 15px rgba($copper-primary, 0.3),
@@ -380,7 +380,7 @@ $glow-gold: rgba(201, 165, 116, 0.4);
                     color.adjust($copper-primary, $lightness: 8%) 50%,
                     $copper-primary 100%
                 );
-                color: #ffffff;
+                color: $color-neutral-dark;
                 border-color: color.adjust($copper-primary, $lightness: 12%);
                 transform: translateY(-3px);
                 box-shadow:

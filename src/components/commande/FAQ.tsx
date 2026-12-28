@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, useRef, useEffect } from "react";
+import Link from "next/link";
 import gsap from "gsap";
+import { prefersReducedMotion } from "../../lib/motion";
 
 // ============================================================================
 // TYPES
@@ -129,6 +131,8 @@ export default function FAQ() {
   // ──────────────────────────────────────────────────────────────────────
 
   useEffect(() => {
+    if (prefersReducedMotion()) return;
+
     const items = containerRef.current?.querySelectorAll(
       "[data-faq-item]",
     ) as NodeListOf<HTMLElement>;
@@ -157,6 +161,7 @@ export default function FAQ() {
 
   const toggleItem = (id: string) => {
     const contentRef = contentRefs.current[id];
+    const duration = prefersReducedMotion() ? 0 : 0.3;
 
     if (expandedId === id) {
       // Close
@@ -164,7 +169,7 @@ export default function FAQ() {
         gsap.to(contentRef, {
           height: 0,
           opacity: 0,
-          duration: 0.3,
+          duration,
           ease: "power2.inOut",
           paddingTop: 0,
           paddingBottom: 0,
@@ -179,7 +184,7 @@ export default function FAQ() {
           gsap.to(prevContentRef, {
             height: 0,
             opacity: 0,
-            duration: 0.3,
+            duration,
             ease: "power2.inOut",
             paddingTop: 0,
             paddingBottom: 0,
@@ -202,7 +207,7 @@ export default function FAQ() {
             opacity: 1,
             paddingTop: 20,
             paddingBottom: 20,
-            duration: 0.3,
+            duration,
             ease: "power2.inOut",
           },
         );
@@ -222,10 +227,8 @@ export default function FAQ() {
       <div className="faq__header">
         <h2 className="faq__title">Questions fréquemment posées</h2>
         <p className="faq__subtitle">
-          Si tu as d'autres questions, écris-moi directement :
-          <a href="mailto:contact@soficraft.com" className="faq__contact-link">
-            contact@soficraft.com
-          </a>
+          Tu trouveras ici les réponses aux questions que l&apos;on me pose le
+          plus souvent.
         </p>
       </div>
 
@@ -319,9 +322,9 @@ export default function FAQ() {
       {/* FOOTER CTA */}
       <div className="faq__footer">
         <p className="faq__footer-text">Toujours des questions ?</p>
-        <a href="mailto:contact@soficraft.com" className="faq__footer-button">
-          Envoie-moi un email →
-        </a>
+        <Link href="/contact" className="faq__footer-button">
+          Aller à la page Contact →
+        </Link>
       </div>
     </section>
   );

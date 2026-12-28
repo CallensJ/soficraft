@@ -5,6 +5,7 @@ import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Image from "next/image";
+import { prefersReducedMotion } from "../../lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -48,6 +49,8 @@ export default function HeroSection() {
       if (slidesRef.current[0]) {
         gsap.set(slidesRef.current[0], { opacity: 1 });
       }
+
+      if (prefersReducedMotion()) return;
 
       // -------------------------------------------------------
       // GSAP Timeline : Entrée initiale (page load)

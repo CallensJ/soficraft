@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
 import CreationItem from "./CreationItem";
 import { Collection, BijouxType } from "../../data/gallery-data";
+import { prefersReducedMotion } from "../../lib/motion";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -30,6 +31,8 @@ export default function CollectionSection({
   const taglineRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
+    if (prefersReducedMotion()) return;
+
     const section = sectionRef.current;
     const overlay = overlayRef.current;
     const title = titleRef.current;

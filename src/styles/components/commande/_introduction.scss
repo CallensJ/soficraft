@@ -292,20 +292,10 @@
     }
 }
 
-// 3-column grid on desktop, stacked on mobile
 .introduction__timeline {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: $space-lg;
-
-    @include respond-to("sm") {
-        grid-template-columns: 1fr;
-        gap: $space-md;
-    }
-
-    @include respond-to("md") {
-        gap: $space-md;
-    }
+    grid-template-columns: 1fr;
+    gap: $space-md;
 }
 
 // ============================================================================
