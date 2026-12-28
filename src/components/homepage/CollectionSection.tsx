@@ -23,6 +23,7 @@ interface Collection {
   cta: string;
   href: string;
   ornament: string; // Icône décorative placeholder
+  image?: string; // Fichier image, si différent de `${id}.webp`
 }
 
 const collections: Collection[] = [
@@ -70,6 +71,7 @@ const collections: Collection[] = [
     cta: "Commencer votre création",
     href: "/commande",
     ornament: "✺",
+    image: "commande.webp",
   },
 ];
 
@@ -189,7 +191,7 @@ export default function CollectionsSection() {
                 {/*IMAGE PLACEHOLDER :*/}
 
                 <Image
-                  src={`/images/collections/${collection.id}.webp`}
+                  src={`/images/collections/${collection.image ?? `${collection.id}.webp`}`}
                   alt={`Collection ${collection.title} SOFICRAFT`}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

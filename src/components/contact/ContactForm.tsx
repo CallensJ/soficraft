@@ -77,7 +77,6 @@ export default function ContactForm() {
   const formRef = useRef<HTMLFormElement>(null);
   const successRef = useRef<HTMLDivElement>(null);
   const [submitted, setSubmitted] = useState(false);
-  const [isLoading, setIsLoading] = useState(false);
   const [descLength, setDescLength] = useState(0);
 
   const {
@@ -130,6 +129,8 @@ export default function ContactForm() {
   // GSAP: animate success message after submitted state flips
   useEffect(() => {
     if (!submitted || !successRef.current) return;
+    // Le formulaire disparaît : on ramène le message à l'écran
+    successRef.current.scrollIntoView({ block: "center" });
     gsap.fromTo(
       successRef.current,
       { opacity: 0, y: 20 },
@@ -152,12 +153,8 @@ export default function ContactForm() {
     });
   };
 
-  const onSubmit = async (_data: FormValues) => {
-    setIsLoading(true);
-    await new Promise((r) => setTimeout(r, 800));
-    setIsLoading(false);
-    showSuccess();
-  };
+  // Démonstration : rien n'est envoyé ni conservé.
+  const onSubmit = () => showSuccess();
 
   const provenanceOptions = [
     { value: "instagram", label: "Instagram" },
@@ -180,6 +177,10 @@ export default function ContactForm() {
           <p className="contact-form-section__subtitle">
             Remplis le formulaire ci-dessous. Plus tu seras détaillée(é), plus je comprendrai
             ta vision et pourrai te proposer quelque chose d&rsquo;authentique.
+          </p>
+          <p className="contact-form-section__demo">
+            Ce formulaire est une démonstration : Soficraft est un projet conceptuel, et rien ne
+            sera envoyé.
           </p>
         </div>
 
@@ -352,7 +353,8 @@ export default function ContactForm() {
                   {...register("consentement")}
                 />
                 <span>
-                  J&rsquo;accepte que Sophie me contacte pour discuter de mon projet *
+                  J&rsquo;ai compris que ce formulaire est une démonstration et que rien ne sera
+                  envoyé *
                 </span>
               </label>
               {errors.consentement && (
@@ -367,17 +369,8 @@ export default function ContactForm() {
               <button
                 type="submit"
                 className="btn btn-primary btn-lg"
-                disabled={isLoading}
-                aria-busy={isLoading}
               >
-                {isLoading ? (
-                  <>
-                    <span className="spinner" aria-hidden="true" />
-                    Envoi en cours…
-                  </>
-                ) : (
-                  "Envoyer Mon Projet"
-                )}
+                Terminer la démonstration
               </button>
             </div>
           </form>
@@ -387,12 +380,12 @@ export default function ContactForm() {
         {submitted && (
           <div ref={successRef} className="contact-success" aria-live="polite">
             <div className="contact-success__icon" aria-hidden="true">🌙</div>
-            <h2 className="contact-success__title">Merci !</h2>
+            <h2 className="contact-success__title">Merci d&rsquo;avoir essayé ce formulaire</h2>
             <p className="contact-success__text">
-              {`Ton message m'a été transmis avec succès. Je vais le lire attentivement et te répondre dans les 2-3 jours ouvrables.\n\nEn attendant, tu peux explorer la Galerie pour découvrir d'autres créations ou me suivre sur Instagram pour les nouveautés.`}
+              Soficraft est un projet conceptuel : Sophie et ses bijoux sont imaginaires. Rien
+              n&rsquo;a été envoyé, et aucune de tes informations n&rsquo;a été enregistrée.
             </p>
-            <p className="contact-success__signature">À bientôt, Sophie ✨</p>
-            <Link href="/gallerie" className="btn btn-secondary">
+            <Link href="/galerie" className="btn btn-secondary">
               Explorer la Galerie
             </Link>
           </div>

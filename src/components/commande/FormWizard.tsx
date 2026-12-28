@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { useForm, FormProvider, SubmitHandler } from "react-hook-form";
+import { useForm, FormProvider } from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import gsap from "gsap";
+import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 
 import StepIndicator from "./StepIndicator";
 import SuccessPage from "./SuccessPage";
@@ -12,6 +13,8 @@ import Step1Thematic from "./steps/Step1Thematic";
 import Step2Materials from "./steps/Step2Materials";
 import Step3Inspirations from "./steps/Step3Inspirations";
 import Step4Coordinates from "./steps/Step4Coordinates";
+
+gsap.registerPlugin(ScrollToPlugin);
 
 // ============================================================================
 // TYPES & INTERFACES
@@ -84,10 +87,10 @@ const validationSchema = yup.object().shape({
   telephone: yup
     .string()
     .optional()
-    .matches(
-      /^[+]?[(]?[0-9]{1,4}[)]?[-\s.]?[(]?[0-9]{1,4}[)]?[-\s.]?[0-9]{1,9}$/,
-      "Le format du téléphone ne semble pas valide",
-    ),
+    .matches(/^[+]?[(]?[0-9]{1,4}[)]?([-\s.]?[0-9]{1,4}){2,6}$/, {
+      message: "Le format du téléphone ne semble pas valide",
+      excludeEmptyString: true,
+    }),
 
   budgetApproximatif: yup
     .number()
@@ -99,7 +102,7 @@ const validationSchema = yup.object().shape({
     .boolean()
     .oneOf(
       [true],
-      "Tu dois accepter le traitement de tes données pour continuer",
+      "Coche cette case pour continuer",
     ),
 });
 
@@ -107,18 +110,12 @@ const validationSchema = yup.object().shape({
 // FORM WIZARD COMPONENT
 // ============================================================================
 
-type FormWizardProps = {
-  onSuccess?: (data: FormDataCommande) => void;
-};
-
-export default function FormWizard({ onSuccess }: FormWizardProps) {
+export default function FormWizard() {
   // ──────────────────────────────────────────────────────────────────────
   // STATE
   // ──────────────────────────────────────────────────────────────────────
 
   const [currentStep, setCurrentStep] = useState(1);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitSuccess, setSubmitSuccess] = useState(false);
 
   // ──────────────────────────────────────────────────────────────────────
@@ -141,13 +138,7 @@ export default function FormWizard({ onSuccess }: FormWizardProps) {
     },
   });
 
-  const {
-    handleSubmit,
-    trigger,
-    watch,
-    formState: { isValid },
-  } = methods;
-  const watchedValues = watch();
+  const { handleSubmit, trigger } = methods;
 
   // ──────────────────────────────────────────────────────────────────────
   // STEP VALIDATION - Valide seulement les champs de l'étape actuelle
@@ -183,7 +174,6 @@ export default function FormWizard({ onSuccess }: FormWizardProps) {
     if (isStepValid) {
       animateStepTransition(currentStep, currentStep + 1);
       setCurrentStep(currentStep + 1);
-      setSubmitError(null);
       scrollToTop();
     }
   };
@@ -192,7 +182,6 @@ export default function FormWizard({ onSuccess }: FormWizardProps) {
     if (currentStep > 1) {
       animateStepTransition(currentStep, currentStep - 1);
       setCurrentStep(currentStep - 1);
-      setSubmitError(null);
       scrollToTop();
     }
   };
@@ -201,49 +190,10 @@ export default function FormWizard({ onSuccess }: FormWizardProps) {
   // FORM SUBMISSION
   // ──────────────────────────────────────────────────────────────────────
 
-  const onSubmit = async (data: FormDataCommande) => {
-    setIsSubmitting(true);
-    setSubmitError(null);
-
-    try {
-      // Animation loading
-      animateSubmitting(true);
-
-      // Simuler appel API (à remplacer par vrai endpoint)
-      const response = await fetch("/api/commandes", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(data),
-      });
-
-      if (!response.ok) {
-        throw new Error("Erreur lors de l'envoi de la commande");
-      }
-
-      // Success
-      animateSubmitting(false);
-      setSubmitSuccess(true);
-
-      // Callback optionnel
-      if (onSuccess) {
-        onSuccess(data);
-      }
-
-      // Scroll to success message
-      setTimeout(() => scrollToTop(), 300);
-    } catch (error) {
-      animateSubmitting(false);
-      setSubmitError(
-        error instanceof Error
-          ? error.message
-          : "Une erreur est survenue. Réessaye plus tard.",
-      );
-      console.error("Form submission error:", error);
-    } finally {
-      setIsSubmitting(false);
-    }
+  // Démonstration : rien n'est envoyé ni conservé.
+  const onSubmit = () => {
+    setSubmitSuccess(true);
+    setTimeout(scrollToTop, 100);
   };
 
   // ──────────────────────────────────────────────────────────────────────
@@ -287,17 +237,6 @@ export default function FormWizard({ onSuccess }: FormWizardProps) {
     }
   };
 
-  const animateSubmitting = (isSubmitting: boolean) => {
-    const overlay = document.querySelector("[data-form-submitting]");
-    if (overlay) {
-      gsap.to(overlay, {
-        opacity: isSubmitting ? 1 : 0,
-        duration: 0.3,
-        pointerEvents: isSubmitting ? "auto" : "none",
-      });
-    }
-  };
-
   const scrollToTop = () => {
     const formContainer = document.querySelector("[data-form-wizard]");
     if (formContainer) {
@@ -317,7 +256,11 @@ export default function FormWizard({ onSuccess }: FormWizardProps) {
   // ──────────────────────────────────────────────────────────────────────
 
   if (submitSuccess) {
-    return <SuccessPage />;
+    return (
+      <div data-form-wizard>
+        <SuccessPage />
+      </div>
+    );
   }
 
   // ──────────────────────────────────────────────────────────────────────
@@ -325,9 +268,14 @@ export default function FormWizard({ onSuccess }: FormWizardProps) {
   // ──────────────────────────────────────────────────────────────────────
 
   return (
-    <div className="form-wizard" data-form-wizard>
+    <div id="commande-form" className="form-wizard" data-form-wizard>
       {/* PROGRESS INDICATOR */}
       <StepIndicator currentStep={currentStep} totalSteps={4} />
+
+      <p className="form-wizard__demo">
+        Ce formulaire est une démonstration : Soficraft est un projet
+        conceptuel, et rien ne sera envoyé.
+      </p>
 
       {/* FORM CONTAINER */}
       <form
@@ -350,34 +298,6 @@ export default function FormWizard({ onSuccess }: FormWizardProps) {
             {currentStep === 4 && <Step4Coordinates />}
           </FormProvider>
         </div>
-
-        {/* ERROR MESSAGE */}
-        {submitError && (
-          <div className="form-wizard__error" role="alert">
-            <div className="form-wizard__error-icon">⚠️</div>
-            <div className="form-wizard__error-content">
-              <h3 className="form-wizard__error-title">
-                Oups... une petite magie a échoué
-              </h3>
-              <p className="form-wizard__error-message">{submitError}</p>
-              <div className="form-wizard__error-actions">
-                <button
-                  type="button"
-                  onClick={() => setSubmitError(null)}
-                  className="form-wizard__error-button form-wizard__error-button--retry"
-                >
-                  Réessayer
-                </button>
-                <a
-                  href="mailto:contact@soficraft.com"
-                  className="form-wizard__error-button form-wizard__error-button--contact"
-                >
-                  Envoyer un email
-                </a>
-              </div>
-            </div>
-          </div>
-        )}
 
         {/* NAVIGATION BUTTONS */}
         <div className="form-wizard__nav">
@@ -406,30 +326,13 @@ export default function FormWizard({ onSuccess }: FormWizardProps) {
           {currentStep === 4 && (
             <button
               type="submit"
-              disabled={isSubmitting}
               className="form-wizard__button form-wizard__button--submit"
-              aria-label="Envoyer la demande de commande"
             >
-              {isSubmitting ? "Envoi en cours..." : "Envoyer ma demande ✨"}
+              Terminer la démonstration
             </button>
           )}
         </div>
       </form>
-
-      {/* SUBMITTING OVERLAY */}
-      <div
-        className="form-wizard__submitting"
-        data-form-submitting
-        style={{ opacity: 0, pointerEvents: "none" }}
-      >
-        <div className="form-wizard__submitting-content">
-          <div className="form-wizard__spinner"></div>
-          <p className="form-wizard__submitting-text">Envoi en cours...</p>
-          <p className="form-wizard__submitting-subtext">
-            Je traite ta demande. Un instant magique... ✨
-          </p>
-        </div>
-      </div>
     </div>
   );
 }

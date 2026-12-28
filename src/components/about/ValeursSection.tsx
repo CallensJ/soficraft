@@ -267,15 +267,16 @@ export default function ValeursSection() {
       const panneaux =
         track.querySelectorAll<HTMLDivElement>(".valeurs__panneau");
       const totalPanneaux = panneaux.length;
-      const scrollDistance = (totalPanneaux - 1) * 100;
+      // xPercent est relatif à la largeur de la piste (n panneaux), pas à un écran
+      const scrollDistance = ((totalPanneaux - 1) / totalPanneaux) * 100;
 
-      gsap.to(track, {
+      const defilement = gsap.to(track, {
         xPercent: -scrollDistance,
         ease: "none",
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: `+=${window.innerWidth * (totalPanneaux - 1)}`,
+          end: () => `+=${window.innerWidth * (totalPanneaux - 1)}`,
           pin: true,
           scrub: 1,
           anticipatePin: 1,
@@ -322,10 +323,15 @@ export default function ValeursSection() {
           });
         });
 
-        // Trigger décalé selon la position du panneau dans le scroll horizontal
+        // Le premier panneau suit la section, les autres leur entrée horizontale
         ScrollTrigger.create({
-          trigger: section,
-          start: `top+=${i * window.innerWidth * 0.9} top`,
+          ...(i === 0
+            ? { trigger: section, start: "top 60%" }
+            : {
+                trigger: panneau,
+                containerAnimation: defilement,
+                start: "left 75%",
+              }),
           onEnter: () => {
             // Draw
             paths.forEach((path) => {

@@ -403,6 +403,14 @@
     color: $color-primary-dark;
     line-height: $lh-relaxed;
   }
+
+  &__demo {
+    margin-top: $space-md;
+    font-family: $font-primary;
+    font-size: $fs-base;
+    font-style: italic;
+    color: $color-neutral-dark;
+  }
 }
 
 // ── Form wrapper ─────────────────────────────────────────────────────────────
@@ -576,21 +584,7 @@
     display: flex;
     justify-content: center;
     padding-top: $space-md;
-
-    // Loading spinner inside button
-    .spinner {
-      width: 18px;
-      height: 18px;
-      border: 2px solid rgba(255, 255, 255, 0.4);
-      border-top-color: white;
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-    }
   }
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
 }
 
 // ── Success message ───────────────────────────────────────────────────────────
@@ -622,12 +616,5 @@
     line-height: $lh-relaxed;
     color: $color-primary-dark;
     white-space: pre-line;
-  }
-
-  &__signature {
-    font-family: $font-primary;
-    font-size: $fs-base;
-    font-style: italic;
-    color: $color-primary-med;
   }
 }

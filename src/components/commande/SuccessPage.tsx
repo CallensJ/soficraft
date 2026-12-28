@@ -132,123 +132,15 @@ export default function SuccessPage() {
       </div>
 
       {/* MAIN MESSAGE */}
-      <h1 className="success-page__title" data-success-content>
-        Merci ! Ta demande est reçue. ✨
-      </h1>
+      <h2 className="success-page__title" data-success-content>
+        Merci d&apos;avoir essayé ce formulaire
+      </h2>
 
       <p className="success-page__subtitle" data-success-content>
-        Prépare-toi. Quelque chose de magique arrive.
+        Soficraft est un projet conceptuel : Sophie et ses bijoux sont
+        imaginaires. Rien n&apos;a été envoyé, et aucune de tes informations
+        n&apos;a été enregistrée.
       </p>
-
-      {/* NEXT STEPS BOX */}
-      <div className="success-page__box" data-success-content>
-        <h2 className="success-page__box-title">
-          Voici ce qui se passe maintenant :
-        </h2>
-
-        <div className="success-page__timeline">
-          {/* STEP 1 */}
-          <div className="success-page__timeline-item">
-            <div className="success-page__timeline-marker">
-              <span className="success-page__timeline-icon">✓</span>
-            </div>
-            <div className="success-page__timeline-content">
-              <h3 className="success-page__timeline-title">
-                J'ai reçu ta demande
-              </h3>
-              <p className="success-page__timeline-description">
-                Tu devrais avoir un email de confirmation dans quelques minutes.
-                Vérifie tes spams si tu ne le vois pas !
-              </p>
-            </div>
-          </div>
-
-          {/* STEP 2 */}
-          <div className="success-page__timeline-item">
-            <div className="success-page__timeline-marker">
-              <span className="success-page__timeline-icon">⏳</span>
-            </div>
-            <div className="success-page__timeline-content">
-              <h3 className="success-page__timeline-title">
-                Je conçois ton bijou
-              </h3>
-              <p className="success-page__timeline-description">
-                Je vais lire tes inspirations, tes idées, tes rêves. Puis je
-                fais un sketch juste pour toi. Délai : 1-2 jours (tu reçois un
-                email quand c'est prêt)
-              </p>
-            </div>
-          </div>
-
-          {/* STEP 3 */}
-          <div className="success-page__timeline-item">
-            <div className="success-page__timeline-marker">
-              <span className="success-page__timeline-icon">🎨</span>
-            </div>
-            <div className="success-page__timeline-content">
-              <h3 className="success-page__timeline-title">
-                On affine ensemble
-              </h3>
-              <p className="success-page__timeline-description">
-                Tu valides le sketch, ou tu me dis ce que tu veux changer. On
-                itère jusqu'à ce que ce soit parfait. Délai : 24-48h par cycle
-                de feedback
-              </p>
-            </div>
-          </div>
-
-          {/* STEP 4 */}
-          <div className="success-page__timeline-item">
-            <div className="success-page__timeline-marker">
-              <span className="success-page__timeline-icon">🛠️</span>
-            </div>
-            <div className="success-page__timeline-content">
-              <h3 className="success-page__timeline-title">Je crée la magie</h3>
-              <p className="success-page__timeline-description">
-                Mains à l'ouvrage. Je fabrique ton bijou avec soin et attention.
-                Délai : 7-14 jours selon complexité
-              </p>
-            </div>
-          </div>
-
-          {/* STEP 5 */}
-          <div className="success-page__timeline-item">
-            <div className="success-page__timeline-marker">
-              <span className="success-page__timeline-icon">📦</span>
-            </div>
-            <div className="success-page__timeline-content">
-              <h3 className="success-page__timeline-title">Tu le reçois</h3>
-              <p className="success-page__timeline-description">
-                Je te l'envoie sécurisé, assuré, avec suivi. Tu découvres enfin
-                ta création. 💚 Délai : 2-5 jours
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* EMAIL INFO BOX */}
-      <div className="success-page__info-box" data-success-content>
-        <h3 className="success-page__info-title">📧 Regarde bien tes emails</h3>
-        <p className="success-page__info-text">Tu vas recevoir :</p>
-        <ul className="success-page__info-list">
-          <li>
-            Un email de confirmation immédiate (avec un résumé de ta commande)
-          </li>
-          <li>Un email avec le sketch de ta création (dans 1-2 jours)</li>
-          <li>Des updates tout au long du processus</li>
-        </ul>
-        <p className="success-page__info-contact">
-          Si tu ne reçois rien dans les 2h, vérifie tes spams ou contacte-moi :
-          <br />
-          <a
-            href="mailto:contact@soficraft.com"
-            className="success-page__contact-link"
-          >
-            contact@soficraft.com
-          </a>
-        </p>
-      </div>
 
       {/* ACTIONS */}
       <div className="success-page__actions" data-success-content>
@@ -256,7 +148,7 @@ export default function SuccessPage() {
           href="/"
           className="success-page__button success-page__button--primary"
         >
-          ← Revenir à l'accueil
+          ← Revenir à l&apos;accueil
         </Link>
         <Link
           href="/galerie"
@@ -264,22 +156,6 @@ export default function SuccessPage() {
         >
           Découvrir la galerie →
         </Link>
-      </div>
-
-      {/* CLOSING MESSAGE */}
-      <div className="success-page__closing" data-success-content>
-        <p className="success-page__closing-text">
-          Merci de m'avoir choisi pour créer quelque chose de beau pour toi.
-          <br />
-          Merci de croire à la magie.
-          <br />
-          Je suis impatiente de te créer quelque chose d'extraordinaire.
-        </p>
-        <p className="success-page__closing-signature">
-          À bientôt 💚
-          <br />
-          <span className="success-page__closing-author">— Sophie</span>
-        </p>
       </div>
     </div>
   );

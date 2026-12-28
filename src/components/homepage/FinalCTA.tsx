@@ -161,7 +161,7 @@ export default function FinalCTA() {
 
           <div ref={ctaContainerRef} className="final-cta__buttons">
             <Link
-              href="/commande-sur-mesure"
+              href="/commande"
               className="btn btn-primary final-cta__btn-gem"
             >
               Commander votre création →

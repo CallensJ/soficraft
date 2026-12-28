@@ -5,6 +5,8 @@
     "allowJs": true,
     "skipLibCheck": true,
     "strict": false,
+    // GSAP livre "draggable.d.ts" pour "gsap/Draggable" : erreur de casse sous Windows
+    "forceConsistentCasingInFileNames": false,
     "noEmit": true,
     "incremental": true,
     "module": "esnext",

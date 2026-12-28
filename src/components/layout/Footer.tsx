@@ -231,41 +231,6 @@ const Footer: React.FC = () => {
             contact@soficraft.com
           </a>
         </div>
-
-        {/* Colonne 3 : Légal */}
-        <div
-          ref={(el) => addToColumnsRef(el, 2)}
-          className="footer__column footer__column--legal"
-        >
-          <h3 className="footer__title">Informations Légales</h3>
-          <nav aria-label="Navigation légale">
-            <ul className="footer__list">
-              <li className="footer__item">
-                <Link
-                  href="/mentions-legales"
-                  ref={addToLinksRef}
-                  className="footer__link"
-                >
-                  Mentions Légales
-                </Link>
-              </li>
-              <li className="footer__item">
-                <Link href="/cgv" ref={addToLinksRef} className="footer__link">
-                  CGV
-                </Link>
-              </li>
-              <li className="footer__item">
-                <Link
-                  href="/politique-confidentialite"
-                  ref={addToLinksRef}
-                  className="footer__link"
-                >
-                  Politique de Confidentialité
-                </Link>
-              </li>
-            </ul>
-          </nav>
-        </div>
       </div>
 
       {/* Copyright */}

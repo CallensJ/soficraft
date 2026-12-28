@@ -268,8 +268,8 @@ export default function Step4Coordinates() {
                   }
                 />
                 <span className="step-4-coordinates__consent-text">
-                  Je accepte que mes données soient traitées pour ma demande de
-                  commande et pour que Sophie me contacte à ce sujet.
+                  J&apos;ai compris que ce formulaire est une démonstration et
+                  que rien ne sera envoyé.
                 </span>
               </label>
             )}
@@ -281,15 +281,6 @@ export default function Step4Coordinates() {
               {errors.consentDonnees.message}
             </span>
           )}
-
-          <a
-            href="/confidentialite"
-            className="step-4-coordinates__privacy-link"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Lire la politique de confidentialité →
-          </a>
         </div>
       </div>
     </div>

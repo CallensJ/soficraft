@@ -13,6 +13,7 @@
 
 .form-wizard {
     @include container;
+    scroll-margin-top: 80px; // Hauteur du menu fixe
     padding-top: $space-xl;
     padding-bottom: $space-xl;
 
@@ -32,6 +33,16 @@
         margin-left: auto;
         margin-right: auto;
     }
+}
+
+.form-wizard__demo {
+    max-width: 700px;
+    margin: 0 auto $space-lg;
+    font-family: $font-primary;
+    font-size: $fs-base;
+    font-style: italic;
+    color: $color-neutral-dark;
+    text-align: center;
 }
 
 // ============================================================================
@@ -145,165 +156,8 @@
 }
 
 // ============================================================================
-// ERROR MESSAGE
-// ============================================================================
-
-.form-wizard__error {
-    background-color: rgba($color-error, 0.08);
-    border-left: 4px solid $color-error;
-    border-radius: 8px;
-    padding: $space-lg;
-    margin-top: $space-lg;
-    animation: slideInDown 0.4s ease-out;
-
-    @include respond-to('sm') {
-        padding: $space-md;
-    }
-}
-
-.form-wizard__error-icon {
-    font-size: 24px;
-    margin-bottom: $space-sm;
-}
-
-.form-wizard__error-title {
-    font-family: $font-secondary;
-    font-size: 18px;
-    color: $color-error;
-    margin: 0 0 $space-sm 0;
-
-    @include respond-to('sm') {
-        font-size: 16px;
-    }
-}
-
-.form-wizard__error-message {
-    font-family: $font-primary;
-    font-size: 14px;
-    color: $color-neutral-dark;
-    line-height: 1.6;
-    margin: 0 0 $space-md 0;
-}
-
-.form-wizard__error-actions {
-    display: flex;
-    gap: $space-sm;
-    flex-wrap: wrap;
-
-    @include respond-to('sm') {
-        flex-direction: column;
-    }
-}
-
-.form-wizard__error-button {
-    padding: $space-sm $space-md;
-    border: none;
-    border-radius: 6px;
-    font-family: $font-primary;
-    font-size: 13px;
-    font-weight: 500;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    text-decoration: none;
-    display: inline-block;
-
-    @include respond-to('sm') {
-        flex: 1;
-    }
-
-    &--retry {
-        background-color: $color-error;
-        color: white;
-
-        &:hover {
-            background-color: color.scale($color-error, $lightness: -10%);
-        }
-    }
-
-    &--contact {
-        background-color: transparent;
-        color: $color-error;
-        border: 1px solid $color-error;
-
-        &:hover {
-            background-color: rgba($color-error, 0.1);
-        }
-    }
-}
-
-// ============================================================================
-// SUBMITTING OVERLAY
-// ============================================================================
-
-.form-wizard__submitting {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background-color: rgba($color-primary-light, 0.9);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 999;
-    backdrop-filter: blur(2px);
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-
-.form-wizard__submitting-content {
-    text-align: center;
-}
-
-.form-wizard__spinner {
-    width: 60px;
-    height: 60px;
-    margin: 0 auto $space-lg;
-    border: 4px solid rgba($color-secondary-green, 0.2);
-    border-top-color: $color-secondary-green;
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-}
-
-.form-wizard__submitting-text {
-    font-family: $font-primary;
-    font-size: 18px;
-    font-weight: 600;
-    color: $color-neutral-dark;
-    margin: 0 0 $space-sm 0;
-
-    @include respond-to('sm') {
-        font-size: 16px;
-    }
-}
-
-.form-wizard__submitting-subtext {
-    font-family: $font-primary;
-    font-size: 14px;
-    color: color.scale($color-primary-light, $lightness: -40%);
-    margin: 0;
-}
-
-// ============================================================================
 // ANIMATIONS
 // ============================================================================
-
-@keyframes spin {
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-@keyframes slideInDown {
-    from {
-        opacity: 0;
-        transform: translateY(-20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
 
 @keyframes shake {
     0%,
@@ -337,13 +191,7 @@
 
 // Reduced motion
 @media (prefers-reduced-motion: reduce) {
-    .form-wizard__submitting,
     .form-wizard__button {
         transition: none;
-    }
-
-    .form-wizard__spinner {
-        animation: none;
-        border-top-color: $color-secondary-green;
     }
 }

@@ -37,7 +37,7 @@ const galleryItems: GalleryItem[] = [
     category: "Collier",
     size: "compact",
     offset: "up",
-    image: "collier.webp",
+    image: "forest-necklace.webp",
   },
   {
     id: "creation-03",
