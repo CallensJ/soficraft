@@ -10,10 +10,48 @@ import { prefersReducedMotion } from "../../../lib/motion";
 // TYPES
 // ============================================================================
 
-interface ImagePreview {
-  file: File;
-  preview: string;
-  id: string;
+interface ApercuProps {
+  fichier: File;
+  onRetirer: () => void;
+}
+
+const TAILLE_MAX = 5 * 1024 * 1024; // 5 Mo
+const FORMATS = ["image/jpeg", "image/png", "image/webp"];
+
+// ============================================================================
+// APERÇU D'UNE IMAGE AJOUTÉE
+// ============================================================================
+
+function Apercu({ fichier, onRetirer }: ApercuProps) {
+  const imageRef = useRef<HTMLImageElement>(null);
+
+  // Le fichier reste sur l'appareil : le navigateur lui donne une adresse
+  // temporaire, libérée quand l'aperçu disparaît.
+  useEffect(() => {
+    const adresse = URL.createObjectURL(fichier);
+    if (imageRef.current) imageRef.current.src = adresse;
+    return () => URL.revokeObjectURL(adresse);
+  }, [fichier]);
+
+  return (
+    <div className="step-3-inspirations__preview-item">
+      {/* next/image n'apporte rien à un fichier local du visiteur */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        ref={imageRef}
+        alt={fichier.name}
+        className="step-3-inspirations__preview-image"
+      />
+      <button
+        type="button"
+        onClick={onRetirer}
+        className="step-3-inspirations__preview-remove"
+        aria-label={`Retirer ${fichier.name}`}
+      >
+        ✕
+      </button>
+    </div>
+  );
 }
 
 // ============================================================================
@@ -26,13 +64,16 @@ export default function Step3Inspirations() {
     formState: { errors },
     watch,
     setValue,
+    clearErrors,
   } = useFormContext<FormDataCommande>();
   const containerRef = useRef<HTMLDivElement>(null);
-  const [imagePreviews, setImagePreviews] = useState<ImagePreview[]>([]);
+  const [refus, setRefus] = useState("");
   const [dragActive, setDragActive] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  const uploadedImages = watch("images");
+  const images = (watch("images") ?? []).filter(
+    (image): image is File => image instanceof File,
+  );
   const description = watch("description");
   const descriptionLength = description?.length || 0;
 
@@ -69,66 +110,22 @@ export default function Step3Inspirations() {
   // FILE HANDLING - Upload & Preview
   // ──────────────────────────────────────────────────────────────────────
 
-  const handleFiles = (files: FileList | null) => {
-    if (!files) return;
+  const handleFiles = (files: FileList) => {
+    const choisis = Array.from(files);
+    const valides = choisis.filter(
+      (f) => FORMATS.includes(f.type) && f.size <= TAILLE_MAX,
+    );
+    const refuses = choisis.filter((f) => !valides.includes(f));
 
-    const newPreviews: ImagePreview[] = [];
-
-    for (let i = 0; i < files.length; i++) {
-      const file = files[i];
-
-      // Validation
-      if (!file.type.startsWith("image/")) {
-        console.error(`${file.name} n'est pas une image.`);
-        continue;
-      }
-
-      if (file.size > 5 * 1024 * 1024) {
-        console.error(`${file.name} dépasse 5MB.`);
-        continue;
-      }
-
-      // Create preview
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const preview = e.target?.result as string;
-        newPreviews.push({
-          file,
-          preview,
-          id: `preview-${Date.now()}-${i}`,
-        });
-
-        // Update form state
-        const currentFiles = uploadedImages || [];
-        setValue("images", [...currentFiles, file] as any);
-
-        // Animate new preview
-        setTimeout(() => {
-          const newPreviewElement = containerRef.current?.querySelector(
-            `[data-preview-id="${newPreviews[newPreviews.length - 1]?.id}"]`,
-          ) as HTMLElement;
-
-          if (newPreviewElement && !prefersReducedMotion()) {
-            gsap.fromTo(
-              newPreviewElement,
-              {
-                opacity: 0,
-                scale: 0.8,
-              },
-              {
-                opacity: 1,
-                scale: 1,
-                duration: 0.3,
-                ease: "back.out",
-              },
-            );
-          }
-        }, 0);
-      };
-      reader.readAsDataURL(file);
+    setRefus(
+      refuses.length > 0
+        ? `Je ne peux pas prendre ${refuses.map((f) => f.name).join(", ")} : il me faut du JPG, PNG ou WebP, de 5 Mo maximum.`
+        : "",
+    );
+    if (valides.length > 0) {
+      setValue("images", [...images, ...valides], { shouldValidate: true });
+      clearErrors("description");
     }
-
-    setImagePreviews([...imagePreviews, ...newPreviews]);
   };
 
   const handleDrag = (e: React.DragEvent<HTMLDivElement>) => {
@@ -154,30 +151,15 @@ export default function Step3Inspirations() {
   const handleFileInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
       handleFiles(e.target.files);
+      e.target.value = ""; // Permet de reprendre la même image après l'avoir retirée
     }
   };
 
-  const removeImage = (id: string) => {
-    const updatedPreviews = imagePreviews.filter((p) => p.id !== id);
-    setImagePreviews(updatedPreviews);
-
-    // Update form state
-    const newFiles = updatedPreviews.map((p) => p.file);
-    setValue("images", newFiles as any);
-
-    // Animate removal
-    const previewElement = containerRef.current?.querySelector(
-      `[data-preview-id="${id}"]`,
-    ) as HTMLElement;
-
-    if (previewElement) {
-      gsap.to(previewElement, {
-        opacity: 0,
-        scale: 0.8,
-        duration: 0.2,
-        ease: "power2.in",
-      });
-    }
+  const removeImage = (retiree: File) => {
+    setValue(
+      "images",
+      images.filter((image) => image !== retiree),
+    );
   };
 
   // ──────────────────────────────────────────────────────────────────────
@@ -186,7 +168,7 @@ export default function Step3Inspirations() {
 
   const hasError = !!errors.description;
   const hasContent =
-    imagePreviews.length > 0 || (description && description.trim().length > 0);
+    images.length > 0 || (description && description.trim().length > 0);
 
   // ──────────────────────────────────────────────────────────────────────
   // RENDER
@@ -197,18 +179,17 @@ export default function Step3Inspirations() {
       {/* HEADER */}
       <div className="step-3-inspirations__header" data-inspiration-section>
         <h2 className="step-3-inspirations__title">
-          Montre-moi ton inspiration
+          Raconte-moi
         </h2>
         <p className="step-3-inspirations__subtitle">
-          C'est là que ça devient fun. Tu peux uploader des images (screenshots,
-          photos, mood boards, whatevs) ET/OU me décrire ton rêve avec des mots.
+          Ajoute des images, écris quelques lignes, ou les deux. Il me faut au
+          moins l&apos;un des deux pour commencer.
         </p>
       </div>
 
       {/* ERROR MESSAGE */}
       {hasError && (
         <div className="step-3-inspirations__error" role="alert">
-          <span className="step-3-inspirations__error-icon">⚠️</span>
           <span className="step-3-inspirations__error-text">
             {errors.description?.message}
           </span>
@@ -221,7 +202,7 @@ export default function Step3Inspirations() {
         data-inspiration-section
       >
         <h3 className="step-3-inspirations__section-title">
-          Images d'inspiration
+          Avec des images
         </h3>
 
         {/* UPLOAD ZONE */}
@@ -239,53 +220,43 @@ export default function Step3Inspirations() {
             accept="image/jpeg,image/png,image/webp"
             onChange={handleFileInputChange}
             className="step-3-inspirations__file-input"
-            aria-label="Télécharger des images d'inspiration"
+            aria-label="Ajouter des images"
           />
 
           <div className="step-3-inspirations__upload-content">
-            <div className="step-3-inspirations__upload-icon">📸</div>
             <p className="step-3-inspirations__upload-text">
-              Glisse tes images ici... ou clique pour parcourir
+              Glisse tes images ici, ou clique pour les choisir
             </p>
             <p className="step-3-inspirations__upload-hint">
-              Formats acceptés : JPG, PNG, WebP | Max 5MB par image
+              JPG, PNG ou WebP, 5 Mo maximum par image
             </p>
           </div>
         </div>
 
         {/* IMAGE PREVIEWS */}
-        {imagePreviews.length > 0 && (
+        {images.length > 0 && (
           <div className="step-3-inspirations__previews">
-            {imagePreviews.map((preview) => (
-              <div
-                key={preview.id}
-                className="step-3-inspirations__preview-item"
-                data-preview-id={preview.id}
-              >
-                <img
-                  src={preview.preview}
-                  alt={preview.file.name}
-                  className="step-3-inspirations__preview-image"
-                />
-                <button
-                  type="button"
-                  onClick={() => removeImage(preview.id)}
-                  className="step-3-inspirations__preview-remove"
-                  aria-label={`Supprimer ${preview.file.name}`}
-                >
-                  ✕
-                </button>
-              </div>
+            {images.map((image, i) => (
+              <Apercu
+                key={`${image.name}-${image.lastModified}-${i}`}
+                fichier={image}
+                onRetirer={() => removeImage(image)}
+              />
             ))}
           </div>
         )}
 
+        {refus && (
+          <p className="step-3-inspirations__refus" role="alert">
+            {refus}
+          </p>
+        )}
+
         {/* HINT */}
         <div className="step-3-inspirations__subsection-hint">
-          <span className="step-3-inspirations__hint-icon">💡</span>
           <span className="step-3-inspirations__hint-text">
-            Conseil : Utilise des photos claires avec bon éclairage. Ça m'aide à
-            mieux comprendre les couleurs et les détails que tu aimes.
+            Un dessin, une photo de vacances, une page de livre : tout peut
+            servir.
           </span>
         </div>
       </section>
@@ -296,7 +267,7 @@ export default function Step3Inspirations() {
         data-inspiration-section
       >
         <h3 className="step-3-inspirations__section-title">
-          Ou raconte-moi ton rêve avec des mots...
+          Avec des mots
         </h3>
 
         <Controller
@@ -306,7 +277,7 @@ export default function Step3Inspirations() {
             <div className="step-3-inspirations__textarea-wrapper">
               <textarea
                 {...field}
-                placeholder="Par exemple : Je veux une bague délicate avec une feuille d'automne en cuivre, qui parle de mon amour pour la nature. Ou : Un collier qui fait peur et qui dit 'je suis sauvage'..."
+                placeholder="Par exemple : la maison de ma grand-mère était au bord d'une forêt de hêtres. J'aimerais une bague fine, avec une seule feuille."
                 maxLength={500}
                 className="step-3-inspirations__textarea"
                 aria-describedby="description-hint description-count"
@@ -327,14 +298,12 @@ export default function Step3Inspirations() {
 
         {/* HINT */}
         <div className="step-3-inspirations__subsection-hint">
-          <span className="step-3-inspirations__hint-icon">💡</span>
           <span
             className="step-3-inspirations__hint-text"
             id="description-hint"
           >
-            Ne sois pas timide ! Plus tu me décris tes sensations et tes
-            émotions, plus je peux créer quelque chose qui vibre vraiment avec
-            toi.
+            Un lieu, une odeur, une personne : les petits détails m&apos;aident
+            plus que les grandes idées.
           </span>
         </div>
       </section>
@@ -344,19 +313,10 @@ export default function Step3Inspirations() {
         <div className="step-3-inspirations__success">
           <span className="step-3-inspirations__success-icon">✓</span>
           <span className="step-3-inspirations__success-text">
-            Inspiration reçue !
+            C&apos;est noté, tu peux continuer.
           </span>
         </div>
       )}
-
-      {/* FINAL HINT */}
-      <div className="step-3-inspirations__final-hint">
-        <span className="step-3-inspirations__hint-icon">ℹ️</span>
-        <span className="step-3-inspirations__hint-text">
-          Tu dois au moins télécharger une image OU écrire une description.
-          Parle-moi, montre-moi, ou les deux !
-        </span>
-      </div>
     </div>
   );
 }

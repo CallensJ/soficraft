@@ -55,29 +55,22 @@
 
 .success-page__title {
     font-family: $font-secondary;
-    font-size: 36px;
+    font-size: clamp(2.25rem, 4vw, 3.25rem);
     font-weight: 400;
+    line-height: 1.15;
     color: $color-neutral-dark;
     margin: 0 0 $space-md 0;
-
-    @include respond-to('md') {
-        font-size: 32px;
-    }
-
-    @include respond-to('sm') {
-        font-size: 24px;
-    }
 }
 
 .success-page__subtitle {
     font-family: $font-primary;
-    font-size: 18px;
-    color: rgba($color-neutral-dark, 0.7);
+    font-size: 1.1875rem;
+    color: rgba($color-neutral-dark, 0.85);
     line-height: 1.6;
     margin: 0 0 $space-xl 0;
 
     @include respond-to('sm') {
-        font-size: 16px;
+        font-size: 1.1875rem;
         margin-bottom: $space-lg;
     }
 }
@@ -104,7 +97,7 @@
     border: none;
     border-radius: 8px;
     font-family: $font-primary;
-    font-size: 16px;
+    font-size: 1.1875rem;
     font-weight: 500;
     cursor: pointer;
     transition: all 0.3s ease;
@@ -113,7 +106,7 @@
 
     @include respond-to('sm') {
         width: 100%;
-        font-size: 14px;
+        font-size: 1.0625rem;
     }
 
     &:focus-visible {

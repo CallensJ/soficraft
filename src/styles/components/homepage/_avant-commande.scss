@@ -1,0 +1,90 @@
+// ============================================================
+// PASSAGE CALME : « AVANT DE TE LANCER » (accueil), fin de la
+// galerie, façon de travailler (À propos), déroulé (Commande)
+// ============================================================
+
+@use "../../abstracts/variables" as *;
+@use "../../abstracts/mixins" as *;
+
+.avant-commande {
+    padding-block: $space-3xl;
+    background-color: $color-neutral-bg;
+    color: $color-neutral-dark;
+
+    @include respond-to("lg") {
+        padding-block: 8rem;
+    }
+
+    &__contenu {
+        @include container;
+        display: grid;
+        gap: $space-lg;
+        font-size: clamp(1.3125rem, 1.8vw, 1.75rem);
+        font-weight: $fw-medium;
+        line-height: 1.5;
+
+        @include respond-to("lg") {
+            grid-template-columns: 1fr 1.6fr;
+            align-items: baseline;
+            gap: $space-3xl;
+        }
+    }
+
+    p {
+        margin: 0;
+        line-height: inherit;
+    }
+
+    p + p {
+        margin-top: $space-md;
+    }
+
+    &__titre {
+        margin: 0;
+        color: inherit;
+        font-weight: 400;
+        letter-spacing: 0;
+        font-family: $font-secondary;
+        font-size: clamp(2.5rem, 4vw, 4rem);
+        line-height: 1.1;
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: $space-md $space-xl;
+        margin-top: $space-xl;
+    }
+
+    // Le bouton doré est prévu pour un fond sombre
+    .bouton-or:hover {
+        background-color: $color-neutral-dark;
+        color: $color-neutral-light;
+    }
+
+    .bouton-or:focus-visible {
+        outline-color: $color-secondary-green;
+    }
+}
+
+.lien-sombre {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: $color-secondary-green;
+    font-size: 1.25rem;
+    font-weight: $fw-semibold;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
+
+    &:hover {
+        color: $color-neutral-dark;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $color-secondary-green;
+        outline-offset: 4px;
+    }
+}

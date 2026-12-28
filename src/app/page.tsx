@@ -1,23 +1,24 @@
 // ============================================================
 // PAGE D'ACCUEIL — SOFICRAFT
 // Route : /
-// Sprint 1 — Navbar + HeroSection
+// Du souvenir au bijou : l'histoire du visiteur devient un
+// croquis, du métal, puis un bijou porté.
 // ============================================================
 
-import CollectionsSection from "../components/homepage/CollectionSection";
-import FinalCTA from "../components/homepage/FinalCTA";
-import HeroSection from "../components/homepage/HeroSection";
-import MiniGalerieSection from "../components/homepage/MiniSectionGallery";
-import UniversSection from "../components/homepage/UniversSection";
+import AvantCommande from "../components/homepage/AvantCommande";
+import FinAccueil from "../components/homepage/FinAccueil";
+import NaissanceBijou from "../components/homepage/NaissanceBijou";
+import SophieSection from "../components/homepage/SophieSection";
+import UniversBijoux from "../components/homepage/UniversBijoux";
 
 export default function HomePage() {
   return (
     <main className="page-home">
-      <HeroSection />
-      <UniversSection />
-      <CollectionsSection />
-      <FinalCTA />
-      <MiniGalerieSection />
+      <NaissanceBijou />
+      <SophieSection />
+      <UniversBijoux />
+      <AvantCommande />
+      <FinAccueil />
     </main>
   );
 }

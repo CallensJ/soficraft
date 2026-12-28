@@ -1,0 +1,58 @@
+// ============================================================
+// COMMANDE : COMMENT ÇA SE PASSE
+// ============================================================
+
+@use "../../abstracts/variables" as *;
+@use "../../abstracts/mixins" as *;
+
+.deroule {
+    display: grid;
+    gap: $space-xl;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: clamp(1.25rem, 1.4vw, 1.4375rem);
+
+    &__etape {
+        display: grid;
+        margin: 0;
+        line-height: 1.55;
+
+        @include respond-to("md") {
+            grid-template-columns: 11rem 1fr;
+            grid-template-rows: auto 1fr;
+            column-gap: $space-xl;
+        }
+
+        & + & {
+            padding-top: $space-xl;
+            border-top: 1px solid rgba($color-neutral-dark, 0.18);
+        }
+
+        p + p {
+            margin-top: 0;
+        }
+
+        // Le texte occupe la colonne de droite
+        > :last-child {
+            @include respond-to("md") {
+                grid-column: 2;
+                grid-row: 1 / span 2;
+            }
+        }
+    }
+
+    &__titre {
+        margin: 0;
+        color: inherit;
+        font-family: $font-secondary;
+        font-size: 2.25rem;
+        font-weight: 400;
+        line-height: 1.1;
+    }
+
+    &__duree {
+        color: $color-secondary-green;
+        font-weight: $fw-semibold;
+    }
+}

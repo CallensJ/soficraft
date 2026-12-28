@@ -1,0 +1,140 @@
+// ============================================================
+// OUVERTURE DE PAGE (À propos, Galerie, Commande, Contact)
+// ============================================================
+
+@use "../../abstracts/variables" as *;
+@use "../../abstracts/mixins" as *;
+
+$nuit: #1d1b18;
+
+.ouverture {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 92svh;
+    overflow: hidden;
+    background-color: $nuit;
+    color: $color-neutral-light;
+
+    @include respond-to("lg") {
+        justify-content: center;
+        min-height: 88svh;
+    }
+
+    &--fin {
+        min-height: 80svh;
+    }
+
+    // Sur mobile, la photo occupe le haut et le texte vient dessous
+    &__image {
+        position: relative;
+        flex: 1;
+        min-height: 46svh;
+
+        img {
+            object-fit: cover;
+        }
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(to bottom, rgba($nuit, 0.6), transparent 26%),
+                linear-gradient(to top, $nuit 2%, transparent 45%);
+        }
+
+        @include respond-to("lg") {
+            position: absolute;
+            inset: 0 0 0 45%;
+            min-height: 0;
+
+            &::after {
+                background:
+                    linear-gradient(to bottom, rgba($nuit, 0.6), transparent 20%),
+                    linear-gradient(to top, $nuit, transparent 20%),
+                    linear-gradient(to right, $nuit, transparent 45%);
+            }
+        }
+    }
+
+    @include respond-to("lg") {
+        &--pleine &__image {
+            left: 0;
+
+            &::after {
+                background:
+                    linear-gradient(to bottom, rgba($nuit, 0.6), transparent 20%),
+                    linear-gradient(to top, $nuit, transparent 25%),
+                    linear-gradient(
+                        to right,
+                        rgba($nuit, 0.92),
+                        rgba($nuit, 0.78) 35%,
+                        rgba($nuit, 0) 72%
+                    );
+            }
+        }
+    }
+
+    &__contenu {
+        @include container;
+        position: relative;
+        padding-block: $space-lg $space-3xl;
+
+        @include respond-to("lg") {
+            padding-block: 8rem $space-4xl;
+        }
+    }
+
+    &__texte {
+        max-width: 36rem;
+        font-size: clamp(1.25rem, 1.5vw, 1.5rem);
+        font-weight: $fw-medium;
+        line-height: 1.55;
+
+        p {
+            margin: 0;
+            line-height: inherit;
+        }
+
+        p + p {
+            margin-top: $space-md;
+        }
+    }
+
+    &__titre {
+        margin: 0 0 $space-lg;
+        color: inherit;
+        font-family: $font-secondary;
+        font-size: clamp(2.75rem, 5.2vw, 5rem);
+        font-weight: 400; // Imperial Script n'existe pas en gras
+        letter-spacing: 0;
+        line-height: 1.08;
+        text-wrap: balance;
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: $space-md $space-xl;
+        margin-top: $space-xl;
+    }
+
+    &__lien {
+        color: $color-primary-light;
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.25em;
+
+        &:hover {
+            color: $color-neutral-light;
+        }
+
+        &:focus-visible {
+            outline: 2px solid $color-primary-light;
+            outline-offset: 4px;
+        }
+    }
+}

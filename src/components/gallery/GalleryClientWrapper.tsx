@@ -12,6 +12,8 @@ gsap.registerPlugin(ScrollToPlugin);
 
 const VALID_FILTERS: BijouxType[] = ["bagues", "colliers", "bracelets", "boucles"];
 
+const UNIVERS = ["celtique", "lunaire", "elementaire"];
+
 function parseFilter(value: string | null): BijouxType | null {
   if (!value) return null;
   return VALID_FILTERS.includes(value as BijouxType) ? (value as BijouxType) : null;
@@ -21,12 +23,20 @@ export default function GalleryClientWrapper() {
   const searchParams = useSearchParams();
   const activeFilter = parseFilter(searchParams.get("collection"));
 
+  const univers = searchParams.get("univers");
+
   useEffect(() => {
-    if (!activeFilter) return;
+    // Un type de bijou (?collection=) ou un univers entier (?univers=)
+    const selector = activeFilter
+      ? `[data-bijou-type="${activeFilter}"]`
+      : univers && UNIVERS.includes(univers)
+        ? `.collectionSection--${univers} .collectionSection__header`
+        : null;
+    if (!selector) return;
 
     // Petit délai pour laisser le DOM et les animations GSAP initiales se stabiliser
     const timer = setTimeout(() => {
-      const target = document.querySelector(`[data-bijou-type="${activeFilter}"]`);
+      const target = document.querySelector(selector);
       if (!target) return;
 
       gsap.to(window, {
@@ -37,7 +47,7 @@ export default function GalleryClientWrapper() {
     }, 600);
 
     return () => clearTimeout(timer);
-  }, [activeFilter]);
+  }, [activeFilter, univers]);
 
   return (
     <div className="collectionsStack">

@@ -14,21 +14,21 @@ gsap.registerPlugin(ScrollTrigger);
 // ── Zod schema ────────────────────────────────────────────────────────────────
 
 const schema = z.object({
-  nom: z.string().min(2, "Minimum 2 caractères"),
-  email: z.string().email("Email invalide"),
+  nom: z.string().min(2, "Il me manque ton prénom"),
+  email: z.string().email("Cette adresse ne semble pas complète"),
   typedemande: z.enum(["sur-mesure", "question", "collaboration", "autre"], {
-    message: "Sélectionne une option",
+    message: "Choisis une option",
   }),
   budget: z.string().optional(),
   description: z
     .string()
-    .min(10, "Décris ton projet en quelques mots (min. 10 caractères)")
+    .min(10, "Écris-moi au moins quelques mots")
     .max(1500, "Maximum 1500 caractères"),
   delai: z.string().optional(),
   provenance: z.array(z.string()).optional(),
   consentement: z
     .boolean()
-    .refine((v) => v === true, "Ce champ est requis pour continuer"),
+    .refine((v) => v === true, "Coche cette case pour continuer"),
 });
 
 type FormValues = z.infer<typeof schema>;
@@ -181,11 +181,10 @@ export default function ContactForm() {
       <div className="contact-form-section__inner">
         <div className="contact-form-section__header" data-reveal>
           <h2 id="form-title" className="contact-form-section__title">
-            Raconte-moi Ton Projet
+            Je t&rsquo;écoute
           </h2>
           <p className="contact-form-section__subtitle">
-            Remplis le formulaire ci-dessous. Plus tu seras détaillée(é), plus je comprendrai
-            ta vision et pourrai te proposer quelque chose d&rsquo;authentique.
+            Pas besoin de soigner tes phrases, écris comme ça vient.
           </p>
           <p className="contact-form-section__demo">
             Ce formulaire est une démonstration : Soficraft est un projet conceptuel, et rien ne
@@ -204,7 +203,7 @@ export default function ContactForm() {
             {/* Field 1 — Nom */}
             <Field
               id="nom"
-              label="Ton prénom et nom *"
+              label="Ton prénom *"
               error={errors.nom?.message}
               floated={!!watchedNom}
             >
@@ -221,7 +220,7 @@ export default function ContactForm() {
             {/* Field 2 — Email */}
             <Field
               id="email"
-              label="Ton email pour que je te réponde *"
+              label="Ton email *"
               error={errors.email?.message}
               floated={!!watchedEmail}
             >
@@ -238,7 +237,7 @@ export default function ContactForm() {
             {/* Field 3 — Type de demande */}
             <Field
               id="typedemande"
-              label="Type de demande *"
+              label="Tu m'écris pour *"
               error={errors.typedemande?.message}
               floated={!!watchedType}
             >
@@ -249,36 +248,33 @@ export default function ContactForm() {
                 {...register("typedemande")}
               >
                 <option value="" disabled />
-                <option value="sur-mesure">Bijou sur-mesure</option>
-                <option value="question">Question sur un produit</option>
-                <option value="collaboration">Collaboration</option>
-                <option value="autre">Autre</option>
+                <option value="sur-mesure">Un bijou sur mesure</option>
+                <option value="question">Une question sur un bijou</option>
+                <option value="collaboration">Une collaboration</option>
+                <option value="autre">Autre chose</option>
               </select>
             </Field>
 
             {/* Field 4 — Budget (optional) */}
             <Field
               id="budget"
-              label="Budget indicatif"
+              label="Ton budget, si tu en as un"
               error={undefined}
               floated={!!watchedBudget}
             >
               <select id="budget" className="contact-form__select" {...register("budget")}>
                 <option value="" />
-                <option value="50-100">50€ – 100€</option>
-                <option value="100-250">100€ – 250€</option>
-                <option value="250-500">250€ – 500€</option>
-                <option value="500+">500€ +</option>
+                <option value="50-100">50 à 100 €</option>
+                <option value="100-250">100 à 250 €</option>
+                <option value="250-500">250 à 500 €</option>
+                <option value="500+">Plus de 500 €</option>
               </select>
-              <p className="contact-form__help">
-                Cela m&rsquo;aide à comprendre le scope de ton projet
-              </p>
             </Field>
 
             {/* Field 5 — Description */}
             <Field
               id="description"
-              label="Décris-moi ta vision *"
+              label="Ton message *"
               error={errors.description?.message}
               floated={!!watchedDesc}
             >
@@ -306,25 +302,22 @@ export default function ContactForm() {
             {/* Field 6 — Délai (optional) */}
             <Field
               id="delai"
-              label="Délai souhaité"
+              label="Pour quand ?"
               error={undefined}
               floated={!!watchedDelai}
             >
               <select id="delai" className="contact-form__select" {...register("delai")}>
                 <option value="" />
                 <option value="sans-urgence">Sans urgence</option>
-                <option value="1-2-mois">Dans 1-2 mois</option>
-                <option value="1-mois">Dans 1 mois</option>
-                <option value="asap">ASAP (à discuter)</option>
+                <option value="1-2-mois">Dans un ou deux mois</option>
+                <option value="1-mois">Dans le mois</option>
+                <option value="asap">Le plus vite possible</option>
               </select>
-              <p className="contact-form__help">
-                Cela m&rsquo;aide à planifier mon calendrier
-              </p>
             </Field>
 
             {/* Field 7 — Provenance (optional checkboxes) */}
             <div className="contact-form__field" data-reveal>
-              <span className="contact-form__group-label">Comment tu m&rsquo;as trouvée ?</span>
+              <span className="contact-form__group-label">Comment m&rsquo;as-tu trouvée ?</span>
               <Controller
                 name="provenance"
                 control={control}
@@ -388,14 +381,13 @@ export default function ContactForm() {
         {/* ── Success message ── */}
         {submitted && (
           <div ref={successRef} className="contact-success" aria-live="polite">
-            <div className="contact-success__icon" aria-hidden="true">🌙</div>
             <h2 className="contact-success__title">Merci d&rsquo;avoir essayé ce formulaire</h2>
             <p className="contact-success__text">
               Soficraft est un projet conceptuel : Sophie et ses bijoux sont imaginaires. Rien
               n&rsquo;a été envoyé, et aucune de tes informations n&rsquo;a été enregistrée.
             </p>
             <Link href="/galerie" className="btn btn-secondary">
-              Explorer la Galerie
+              Voir la galerie
             </Link>
           </div>
         )}

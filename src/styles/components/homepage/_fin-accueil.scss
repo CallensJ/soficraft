@@ -1,0 +1,84 @@
+// ============================================================
+// ACCUEIL 6 : LA FIN
+// ============================================================
+
+@use "../../abstracts/variables" as *;
+@use "../../abstracts/mixins" as *;
+
+.fin-accueil {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 100svh;
+    background-color: #1d1b18;
+    color: $color-neutral-light;
+
+    &__image {
+        object-fit: cover;
+    }
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        background-color: rgba(#12150f, 0.68);
+    }
+
+    &__contenu {
+        @include container;
+        position: relative;
+        z-index: 2;
+        padding-block: $space-4xl;
+        text-align: center;
+    }
+
+    &__titre {
+        max-width: 48rem;
+        margin-inline: auto;
+        font-family: $font-secondary;
+        font-size: clamp(2.75rem, 6vw, 5.5rem);
+        line-height: 1.08;
+        text-wrap: balance;
+    }
+
+    &__reponses {
+        display: flex;
+        flex-direction: column;
+        gap: $space-md;
+        max-width: 22rem;
+        margin: $space-2xl auto 0;
+
+        @include respond-to("md") {
+            flex-flow: row wrap;
+            justify-content: center;
+            max-width: none;
+        }
+
+        a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 56px;
+            padding: $space-sm $space-xl;
+            border: 1px solid $color-primary-light;
+            border-radius: $radius-md;
+            background-color: rgba(#12150f, 0.45);
+            font-size: 1.375rem;
+            font-weight: $fw-semibold;
+            transition:
+                background-color 0.3s ease,
+                color 0.3s ease;
+
+            &:hover {
+                background-color: $color-primary-light;
+                color: $color-neutral-dark;
+            }
+
+            &:focus-visible {
+                outline: 2px solid $color-neutral-light;
+                outline-offset: 4px;
+            }
+        }
+    }
+}

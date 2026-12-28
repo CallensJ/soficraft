@@ -58,10 +58,9 @@ export default function Step4Coordinates() {
     <div className="step-4-coordinates" ref={containerRef}>
       {/* HEADER */}
       <div className="step-4-coordinates__header">
-        <h2 className="step-4-coordinates__title">Tes coordonnées & budget</h2>
+        <h2 className="step-4-coordinates__title">Toi, et ton budget</h2>
         <p className="step-4-coordinates__subtitle">
-          Dernière étape ! Je vais avoir besoin de comment te contacter et d'une
-          idée de ton budget.
+          C&apos;est la dernière étape.
         </p>
       </div>
 
@@ -70,14 +69,14 @@ export default function Step4Coordinates() {
       {/* FIELD 1: NOM */}
       <div className="step-4-coordinates__field" data-coordinate-section>
         <label htmlFor="nom" className="step-4-coordinates__label">
-          Ton nom (ou pseudo si tu préfères)
+          Ton prénom
           <span className="step-4-coordinates__required">*</span>
         </label>
 
         <input
           id="nom"
           type="text"
-          placeholder="ex: Marie"
+          placeholder="Marie"
           className={`step-4-coordinates__input ${errors.nom ? "error" : ""}`}
           {...register("nom")}
           aria-describedby={errors.nom ? "nom-error" : undefined}
@@ -85,7 +84,6 @@ export default function Step4Coordinates() {
 
         {errors.nom && (
           <span className="step-4-coordinates__error" id="nom-error">
-            <span className="step-4-coordinates__error-icon">⚠️</span>
             {errors.nom.message}
           </span>
         )}
@@ -101,7 +99,7 @@ export default function Step4Coordinates() {
         <input
           id="email"
           type="email"
-          placeholder="ex: marie@example.com"
+          placeholder="marie@example.com"
           className={`step-4-coordinates__input ${errors.email ? "error" : ""}`}
           {...register("email")}
           aria-describedby={errors.email ? "email-error" : "email-hint"}
@@ -109,13 +107,12 @@ export default function Step4Coordinates() {
 
         {!errors.email && (
           <span className="step-4-coordinates__hint" id="email-hint">
-            C'est là que je te contacte avec les nouvelles de ta création.
+            Pour t&apos;envoyer le croquis.
           </span>
         )}
 
         {errors.email && (
           <span className="step-4-coordinates__error" id="email-error">
-            <span className="step-4-coordinates__error-icon">⚠️</span>
             {errors.email.message}
           </span>
         )}
@@ -124,13 +121,13 @@ export default function Step4Coordinates() {
       {/* FIELD 3: TÉLÉPHONE */}
       <div className="step-4-coordinates__field" data-coordinate-section>
         <label htmlFor="telephone" className="step-4-coordinates__label">
-          Ton téléphone (optionnel)
+          Ton téléphone, si tu veux
         </label>
 
         <input
           id="telephone"
           type="tel"
-          placeholder="ex: +33 6 12 34 56 78"
+          placeholder="06 12 34 56 78"
           className={`step-4-coordinates__input ${
             errors.telephone ? "error" : ""
           }`}
@@ -142,13 +139,12 @@ export default function Step4Coordinates() {
 
         {!errors.telephone && (
           <span className="step-4-coordinates__hint" id="telephone-hint">
-            Si tu préfères une conversation rapide plutôt qu'un email.
+            Si tu préfères en parler de vive voix.
           </span>
         )}
 
         {errors.telephone && (
           <span className="step-4-coordinates__error" id="telephone-error">
-            <span className="step-4-coordinates__error-icon">⚠️</span>
             {errors.telephone.message}
           </span>
         )}
@@ -160,7 +156,7 @@ export default function Step4Coordinates() {
           htmlFor="budgetApproximatif"
           className="step-4-coordinates__label"
         >
-          Quel est ton budget approximatif ?
+          Ton budget, à peu près
           <span className="step-4-coordinates__required">*</span>
         </label>
 
@@ -186,46 +182,45 @@ export default function Step4Coordinates() {
             <span
               className="step-4-coordinates__budget-value"
             >
-              {budgetValue}€
+              {budgetValue}&nbsp;€
             </span>
           </div>
         </div>
 
         <div className="step-4-coordinates__budget-guide">
           <p className="step-4-coordinates__budget-guide-title">
-            Petit guide des budgets :
+            Pour te repérer
           </p>
           <ul className="step-4-coordinates__budget-list">
             <li>
-              <span className="step-4-coordinates__budget-range">50-150€</span>
+              <span className="step-4-coordinates__budget-range">80 à 200 €</span>
               <span className="step-4-coordinates__budget-description">
-                Bague simple, collier discret, petit porte-clé
+                Une bague simple
               </span>
             </li>
             <li>
-              <span className="step-4-coordinates__budget-range">150-300€</span>
+              <span className="step-4-coordinates__budget-range">120 à 400 €</span>
               <span className="step-4-coordinates__budget-description">
-                Bague avec détails, collier avec pierre, boucles d'oreilles
+                Un collier ou un bracelet
               </span>
             </li>
             <li>
-              <span className="step-4-coordinates__budget-range">300-500€</span>
+              <span className="step-4-coordinates__budget-range">200 à 600 €</span>
               <span className="step-4-coordinates__budget-description">
-                Création complexe, collier XXL, set complet
+                Un ensemble de plusieurs pièces
               </span>
             </li>
             <li>
-              <span className="step-4-coordinates__budget-range">500€+</span>
+              <span className="step-4-coordinates__budget-range">300 à 800 €</span>
               <span className="step-4-coordinates__budget-description">
-                Custom premium. On parle d'une vraie masterpiece.
+                Une création très travaillée
               </span>
             </li>
           </ul>
         </div>
 
         <div className="step-4-coordinates__hint">
-          C'est une indication pour que je sache dans quel univers on travaille.
-          Ce n'est pas un prix fixe. On affine ensemble après la conception.
+          C&apos;est une indication. Le prix exact arrive avec le croquis.
         </div>
       </div>
 
@@ -260,7 +255,6 @@ export default function Step4Coordinates() {
 
           {errors.consentDonnees && (
             <span className="step-4-coordinates__error" id="consent-error">
-              <span className="step-4-coordinates__error-icon">⚠️</span>
               {errors.consentDonnees.message}
             </span>
           )}

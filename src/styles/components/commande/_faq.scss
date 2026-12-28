@@ -66,13 +66,13 @@
 
 .faq__subtitle {
     font-family: $font-primary;
-    font-size: $fs-base; // 16px
-    color: rgba($color-neutral-dark, 0.7);
+    font-size: 1.1875rem;
+    color: rgba($color-neutral-dark, 0.85);
     margin: 0;
     line-height: 1.6;
 
     @include respond-to('md') {
-        font-size: $fs-md; // 18px
+        font-size: 1.25rem;
     }
 }
 
@@ -140,14 +140,14 @@
 
 .faq__question-text {
     font-family: $font-primary;
-    font-size: $fs-base; // 16px
+    font-size: 1.1875rem;
     font-weight: 600;
     color: $color-neutral-dark;
     text-align: left;
     flex: 1;
 
     @include respond-to('md') {
-        font-size: $fs-md; // 18px
+        font-size: 1.25rem;
     }
 }
 
@@ -187,13 +187,13 @@
 
 .faq__answer-paragraph {
     font-family: $font-primary;
-    font-size: $fs-base; // 16px
-    color: rgba($color-neutral-dark, 0.8);
+    font-size: 1.1875rem;
+    color: rgba($color-neutral-dark, 0.85);
     line-height: 1.8;
     margin: $space-md 0;
 
     @include respond-to('md') {
-        font-size: $fs-md; // 18px
+        font-size: 1.25rem;
     }
 
     &:first-child {
@@ -215,14 +215,14 @@
 
     li {
         font-family: $font-primary;
-        font-size: $fs-base; // 16px
-        color: rgba($color-neutral-dark, 0.8);
+        font-size: 1.1875rem;
+        color: rgba($color-neutral-dark, 0.85);
         line-height: 1.6;
         padding-left: $space-lg;
         position: relative;
 
         @include respond-to('md') {
-            font-size: $fs-md; // 18px
+            font-size: 1.25rem;
         }
 
         &::before {
@@ -247,8 +247,8 @@
 
 .faq__footer-text {
     font-family: $font-primary;
-    font-size: $fs-base; // 16px
-    color: rgba($color-neutral-dark, 0.7);
+    font-size: 1.1875rem;
+    color: rgba($color-neutral-dark, 0.85);
     margin: 0 0 $space-md 0;
 }
 
@@ -260,7 +260,7 @@
     border: 2px solid $color-secondary-green;
     border-radius: 6px;
     font-family: $font-primary;
-    font-size: $fs-base; // 16px
+    font-size: 1.1875rem;
     font-weight: 500;
     cursor: pointer;
     text-decoration: none;

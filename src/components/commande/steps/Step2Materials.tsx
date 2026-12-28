@@ -25,31 +25,31 @@ const MATERIAL_OPTIONS: MaterialOption[] = [
     value: "argent",
     label: "Argent",
     description:
-      "Noble. Lumineux. Le classique qui ne vieillira jamais. Accompagne chaque style, chaque peau.",
+      "Clair et solide, il va avec tout et se patine avec le temps.",
   },
   {
     value: "cuivre",
     label: "Cuivre",
     description:
-      "Chaleur naturelle. Légèrement vert-de-grisé avec le temps. Apaise, équilibre, connecte à la terre.",
+      "Une couleur chaude, qui fonce et peut verdir légèrement au fil des ans.",
   },
   {
     value: "pierres",
-    label: "Pierres (minéraux, cristaux, gemmes)",
+    label: "Pierres",
     description:
-      "Améthyste, quartz, lapis-lazuli, agate... Chacune a sa propre magie. Compte sur moi pour bien les choisir.",
+      "Améthyste, quartz, lapis-lazuli, agate. Je te montre plusieurs pierres avant de choisir.",
   },
   {
     value: "bois",
     label: "Bois",
     description:
-      "Organique. Vivant. Léger. Parfait pour les créations éphémères ou les touches naturelles.",
+      "Léger et tiède au toucher, plutôt pour un détail que pour une pièce entière.",
   },
   {
     value: "autre",
     label: "Autre",
     description:
-      "Acier, bronze, laiton, verre ? Dis-moi. On peut travailler ensemble.",
+      "Acier, bronze, laiton, verre : dis-moi ce que tu as en tête.",
   },
 ];
 
@@ -124,18 +124,17 @@ export default function Step2Materials() {
       {/* HEADER */}
       <div className="step-2-materials__header">
         <h2 className="step-2-materials__title">
-          Quels matériaux t'attirent ?
+          Quelles matières t&apos;attirent ?
         </h2>
         <p className="step-2-materials__subtitle">
-          Tu peux en sélectionner plusieurs. Plus tu en choisis, plus on a
-          d'options pour affiner ton projet.
+          Tu peux en choisir plusieurs. Elles jouent sur le prix et le délai, et
+          on en reparle au moment du croquis.
         </p>
       </div>
 
       {/* ERROR MESSAGE */}
       {errors.materiaux && (
         <div className="step-2-materials__error" role="alert">
-          <span className="step-2-materials__error-icon">⚠️</span>
           <span className="step-2-materials__error-text">
             {errors.materiaux.message}
           </span>
@@ -211,15 +210,6 @@ export default function Step2Materials() {
           </span>
         </div>
       )}
-
-      {/* HINT TEXT */}
-      <div className="step-2-materials__hint">
-        <span className="step-2-materials__hint-icon">💡</span>
-        <span className="step-2-materials__hint-text">
-          Les matériaux sélectionnés vont influencer le budget et les délais.
-          Pas de souci, on affine ça ensemble.
-        </span>
-      </div>
     </div>
   );
 }

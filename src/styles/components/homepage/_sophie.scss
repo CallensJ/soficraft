@@ -1,0 +1,110 @@
+// ============================================================
+// ACCUEIL 3 : SOPHIE
+// ============================================================
+
+@use "../../abstracts/variables" as *;
+@use "../../abstracts/mixins" as *;
+
+.sophie {
+    padding-block: $space-3xl;
+    background-color: $color-neutral-bg;
+    color: $color-neutral-dark;
+
+    @include respond-to("lg") {
+        padding-block: 9rem;
+    }
+
+    &__contenu {
+        @include container;
+        display: grid;
+        gap: $space-2xl;
+
+        @include respond-to("lg") {
+            grid-template-columns: 1.35fr 1fr;
+            align-items: center;
+            gap: 5rem;
+        }
+
+        @include respond-to("2xl") {
+            max-width: 1440px;
+        }
+    }
+
+    // Le portrait du soir descend un peu : les deux temps de la journée
+    &__portraits {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: $space-sm;
+        padding-bottom: $space-2xl;
+
+        @include respond-to("lg") {
+            gap: $space-md;
+            padding-bottom: 5rem;
+        }
+    }
+
+    &__portrait {
+        position: relative;
+        aspect-ratio: 4 / 5;
+        overflow: hidden;
+
+        img {
+            object-fit: cover;
+        }
+
+        &--soir {
+            top: $space-2xl;
+
+            @include respond-to("lg") {
+                top: 5rem;
+            }
+        }
+    }
+
+    &__ombre {
+        position: absolute;
+        inset: 0;
+        background-color: #14181f;
+        opacity: 0;
+    }
+
+    &__texte {
+        max-width: 34rem;
+        font-size: clamp(1.25rem, 1.4vw, 1.4375rem);
+        font-weight: $fw-medium;
+        line-height: 1.6;
+
+        p + p {
+            margin-top: $space-md;
+        }
+    }
+
+    &__titre {
+        margin-bottom: $space-lg;
+        font-family: $font-secondary;
+        font-size: clamp(2.5rem, 4vw, 4rem);
+        line-height: 1.1;
+        text-wrap: balance;
+    }
+
+    &__lien {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        margin-top: $space-lg;
+        color: $color-secondary-green;
+        font-weight: $fw-semibold;
+        text-decoration: underline;
+        text-decoration-thickness: 1px;
+        text-underline-offset: 0.35em;
+
+        &:hover {
+            color: $color-neutral-dark;
+        }
+
+        &:focus-visible {
+            outline: 2px solid $color-secondary-green;
+            outline-offset: 4px;
+        }
+    }
+}

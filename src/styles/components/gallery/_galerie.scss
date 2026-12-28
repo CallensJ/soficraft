@@ -1,0 +1,166 @@
+// ============================================================
+// GALERIE : LES DIX BIJOUX
+// ============================================================
+
+@use "../../abstracts/variables" as *;
+@use "../../abstracts/mixins" as *;
+
+.galerie {
+    background-color: #1c2819;
+    color: $color-neutral-light;
+}
+
+.univers {
+    padding-block: $space-4xl;
+
+    // Mêmes couleurs que les trois univers de l'accueil
+    &--celtique {
+        background-color: #1c2819; // Vert profond
+    }
+
+    &--lunaire {
+        background-color: #11182b; // Bleu nuit
+    }
+
+    &--elementaire {
+        background-color: #2c1d14; // Brun de terre
+    }
+
+    @include respond-to("lg") {
+        padding-block: 9rem;
+    }
+
+    // La galerie porte la couleur, elle glisse au défilement
+    .galerie--fondu & {
+        background-color: transparent;
+    }
+
+    &__entete {
+        @include container;
+        margin-bottom: $space-2xl;
+        font-size: clamp(1.25rem, 1.5vw, 1.5rem);
+        font-weight: $fw-medium;
+        line-height: 1.5;
+
+        @include respond-to("lg") {
+            margin-bottom: 5rem;
+        }
+    }
+
+    &__titre {
+        margin-bottom: $space-md;
+        font-family: $font-secondary;
+        font-size: clamp(3rem, 6vw, 6rem);
+        line-height: 1.05;
+    }
+
+    &__bijoux {
+        display: grid;
+        gap: $space-4xl $space-2xl;
+
+        @include respond-to("md") {
+            grid-template-columns:
+                minmax(1.5rem, 1fr)
+                repeat(2, minmax(0, 37rem))
+                minmax(1.5rem, 1fr);
+        }
+
+        @include respond-to("lg") {
+            row-gap: 9rem;
+        }
+    }
+}
+
+.bijou {
+    &__photo {
+        position: relative;
+        aspect-ratio: 1024 / 940;
+        overflow: hidden;
+
+        img {
+            object-fit: cover;
+        }
+    }
+
+    &__ombre {
+        position: absolute;
+        inset: 0;
+        background-color: #07080a;
+        opacity: 0;
+    }
+
+    &__texte {
+        max-width: 34rem;
+        padding: $space-lg $space-lg 0;
+        font-size: clamp(1.25rem, 1.35vw, 1.375rem);
+        font-weight: $fw-medium;
+        line-height: 1.55;
+
+        @include respond-to("md") {
+            padding-inline: 0;
+        }
+    }
+
+    &__titre {
+        margin-bottom: $space-md;
+        color: $color-primary-light;
+        font-family: $font-secondary;
+        font-size: clamp(2.25rem, 3vw, 3rem);
+        line-height: 1.1;
+    }
+
+    &__matiere {
+        margin-top: $space-md;
+        font-size: 1.1875rem;
+        font-style: italic;
+    }
+
+    // Les deux bijoux du milieu, le second un peu plus bas
+    @include respond-to("md") {
+        &:nth-child(3n + 2) {
+            grid-column: 2;
+        }
+
+        &:nth-child(3n) {
+            grid-column: 3;
+            margin-top: 6rem;
+        }
+    }
+
+    // Bijou montré en grand, photo jusqu'au bord de l'écran
+    @include respond-to("md") {
+        &--grand {
+            grid-column: 1 / -1;
+        }
+
+        &--grand &__texte {
+            padding-inline: $space-lg;
+        }
+    }
+
+    @include respond-to("lg") {
+        &--grand {
+            display: grid;
+            grid-template-columns: 58fr 42fr;
+            align-items: center;
+        }
+
+        &--grand &__photo {
+            aspect-ratio: auto;
+            height: min(88svh, 54vw);
+        }
+
+        &--grand &__texte {
+            justify-self: center;
+            padding: 0 $space-2xl;
+        }
+
+        &--grand:nth-child(4) {
+            grid-template-columns: 42fr 58fr;
+        }
+
+        &--grand:nth-child(4) &__photo {
+            order: 2;
+        }
+    }
+}

@@ -72,27 +72,27 @@
 
 .step-indicator__step-number {
     font-family: $font-primary;
-    font-size: 14px;
+    font-size: 1.0625rem;
     font-weight: 500;
     color: $color-neutral-dark;
 
     @include respond-to('sm') {
-        font-size: 13px;
+        font-size: 1.0625rem;
     }
 }
 
 .step-indicator__step-separator {
     color: rgba($color-neutral-dark, 0.4);
-    font-size: 12px;
+    font-size: 1.0625rem;
 }
 
 .step-indicator__step-total {
     font-family: $font-primary;
-    font-size: 14px;
-    color: rgba($color-neutral-dark, 0.6);
+    font-size: 1.0625rem;
+    color: rgba($color-neutral-dark, 0.85);
 
     @include respond-to('sm') {
-        font-size: 13px;
+        font-size: 1.0625rem;
     }
 }
 
@@ -117,8 +117,8 @@
 
 .step-indicator__label {
     font-family: $font-primary;
-    font-size: 12px;
-    color: rgba($color-neutral-dark, 0.5);
+    font-size: 1.0625rem;
+    color: rgba($color-neutral-dark, 0.85);
     text-align: center;
     padding: $space-sm;
     border-radius: 6px;
@@ -126,7 +126,7 @@
     background-color: transparent;
 
     @include respond-to('sm') {
-        font-size: 11px;
+        font-size: 1.0625rem;
         padding: $space-xs;
     }
 

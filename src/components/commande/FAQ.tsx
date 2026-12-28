@@ -22,98 +22,55 @@ interface FAQItem {
 const FAQ_ITEMS: FAQItem[] = [
   {
     id: "faq-1",
-    question: "Combien ça coûte vraiment ?",
-    answer: `Le prix dépend de ta création. C'est pour ça que j'ai besoin de savoir ton budget approximatif dans le formulaire. Ensuite, une fois ta vision conçue (sketch), je te propose un prix exact.
+    question: "Combien coûte un bijou ?",
+    answer: `Une bague simple coûte entre 80 et 200 €, un collier ou un bracelet entre 120 et 400 €, un ensemble de plusieurs pièces entre 200 et 600 €. Une création très travaillée va de 300 à 800 €, parfois un peu plus.
 
-Généralement :
-• Bagues simples : 80-200€
-• Colliers/bracelets : 120-400€
-• Sets complets : 200-600€
-• Custom complexe : 300-800€+
-
-Je suis transparente : pas de frais cachés. Ce que je dis = ce que tu paies. Et seulement si tu es heureux(se) du résultat.`,
+Tu connais le prix exact au moment du croquis, et il ne change plus ensuite.`,
   },
   {
     id: "faq-2",
-    question: "Et si je n'aime pas le résultat final ?",
-    answer: `Excellente question. Je propose toujours un système en deux étapes :
-
-1️⃣  Tu commandes via le formulaire. Je conçois un sketch de ta création. Tu m'envoies tes retours. On affine.
-
-2️⃣  Une fois que tu valides le sketch, je crée la vraie pièce. À ce moment-là, tu sais exactement ce que tu reçois.
-
-Si tu trouves que le résultat final ne correspond pas au sketch validé, on en discute. Je peux apporter des modifs mineures, ou on trouve une solution ensemble. Je ne veux pas que tu sois mécontent(e).`,
+    question: "Quand est-ce que je paie ?",
+    answer: `Une fois le croquis validé, jamais avant. Tu règles par virement ou par PayPal, puis je commence à travailler le métal.`,
   },
   {
     id: "faq-3",
-    question: "Combien de temps avant d'avoir mon bijou ?",
-    answer: `Généralement :
+    question: "Combien de temps faut-il ?",
+    answer: `Un à deux jours pour le croquis, une à deux semaines pour le métal, puis deux à cinq jours de livraison. En général, tu reçois ton bijou entre dix jours et trois semaines après ta commande.
 
-• Conception (sketch) : 1-2 jours
-• Création : 7-14 jours (dépend de la complexité)
-• Livraison : 2-5 jours
-
-Total : Compter 10-21 jours environ.
-
-Certaines créations plus simples peuvent être plus rapides. Les créations très complexes peuvent prendre 3-4 semaines. Je te tiens toujours informé(e) du timing exact dès qu'on valide ta conception.`,
+Une pièce très complexe peut me demander trois à quatre semaines de travail. Je te le dis dès le croquis.`,
   },
   {
     id: "faq-4",
-    question: "Je peux payer en ligne ?",
-    answer: `Non, pas de paiement en ligne. Je fonctionne à l'ancienne :
+    question: "Et si le bijou ne me plaît pas ?",
+    answer: `C'est pour cela que l'on passe par le croquis. On le reprend ensemble, sans supplément, jusqu'à ce qu'il te parle.
 
-• Tu passes commande via ce formulaire
-• On échange sur les détails (sketch, affinage)
-• Une fois qu'on est d'accord, tu paies (virement, Paypal, ou paiement à la réception selon ta localisation)
-
-Pourquoi ? Parce que je veux que tu vérifies le sketch et que tu sois sûr(e) avant de payer. C'est plus juste. Plus honnête.`,
+Si le bijou terminé s'éloigne de ce que tu avais validé, dis-le-moi. Je le retouche, ou on cherche une solution ensemble.`,
   },
   {
     id: "faq-5",
-    question: "Vous faites la modification après la création ?",
-    answer: `Oui, mais avec nuances :
+    question: "Peut-on modifier un bijou terminé ?",
+    answer: `Une petite retouche, oui : une taille, une attache, une chaîne plus longue.
 
-Modifications GRATUITES = petits ajustements sur le sketch avant la création.
-Ex : changer légèrement la taille, ajuster une couleur, enlever/ajouter un détail.
-
-Modifications PAYANTES = changements majeurs après la création.
-Ex : complètement refondre la pièce, refaire une partie importante.
-Dans ce cas, on discute du prix et du délai.
-
-Mon conseil : sois très précis(e) dans ta description et tes images d'inspiration. Ça évite les surprises.`,
+Refaire une partie entière revient presque à recommencer. Dans ce cas, je te donne d'abord un prix et un délai, et c'est toi qui décides.`,
   },
   {
     id: "faq-6",
-    question: "J'habite loin (France/International). Vous livrez partout ?",
-    answer: `Oui ! Je livre partout en France et à l'international.
+    question: "Où livres-tu ?",
+    answer: `Partout. La livraison est offerte en France métropolitaine. Ailleurs, les frais dépendent du pays, et je te les donne avec le prix.
 
-• France métropolitaine : Livraison offerte
-• Étranger : Frais de livraison selon la destination
-
-Je poste toujours tes créations avec assurance et suivi. Tu reçois un code de tracking.`,
+Chaque colis est suivi et assuré.`,
   },
   {
     id: "faq-7",
-    question: "Comment je sais que c'est vraiment artisanal / unique ?",
-    answer: `Je te le promets : chaque bijou que je crée est unique.
-
-Pourquoi ? Parce que je les fais à la main, une à une. Pas de moule, pas de production de masse. Chaque création est le reflet direct de la vision du client et de mon savoir-faire.
-
-Tu veux une preuve ? Viens visiter mon atelier ! Ou je te montre des photos du processus de création en cours. Je suis transparente à 100%.`,
+    question: "Est-ce que chaque bijou est unique ?",
+    answer: `Oui. Je travaille à la main, sans moule. Même si tu choisis un bijou de la galerie, le tien portera ses propres traces d'outil.`,
   },
   {
     id: "faq-8",
-    question: "Et si je n'ai aucune idée de ce que je veux ?",
-    answer: `Pas de souci ! C'est là que je rentre en jeu.
+    question: "Et si je n'ai pas d'idée précise ?",
+    answer: `Choisis « Je ne sais pas encore » et donne-moi trois mots, une couleur ou une saison. Je partirai de là.
 
-Dans le formulaire, dis-moi simplement :
-- Ta thématique préférée (Elfique, Féerique, Dragon, etc.)
-- Tes matériaux favoris
-- Des mots qui te décrivent (mystérieuse, sauvage, délicate, etc.)
-
-Je vais te proposer des idées. On en discute. Et je crée quelque chose qui te surprendra.
-
-Ou viens visiter ma galerie d'abord. Peut-être qu'une création déjà faite t'appellera. Et si tu veux la personnaliser, je peux le faire ! 💚`,
+Tu peux aussi te promener dans la galerie et me dire quel bijou tu as regardé le plus longtemps.`,
   },
 ];
 
@@ -225,11 +182,7 @@ export default function FAQ() {
     <section className="faq" ref={containerRef}>
       {/* HEADER */}
       <div className="faq__header">
-        <h2 className="faq__title">Questions fréquemment posées</h2>
-        <p className="faq__subtitle">
-          Tu trouveras ici les réponses aux questions que l&apos;on me pose le
-          plus souvent.
-        </p>
+        <h2 className="faq__title">Les questions que l&apos;on me pose</h2>
       </div>
 
       {/* ACCORDION */}
@@ -270,48 +223,11 @@ export default function FAQ() {
                 }}
               >
                 <div className="faq__answer-content">
-                  {item.answer.split("\n\n").map((paragraph, index) => {
-                    // Check if paragraph contains a list
-                    if (paragraph.includes("•")) {
-                      const lines = paragraph.split("\n");
-                      return (
-                        <ul key={index} className="faq__answer-list">
-                          {lines.map((line, idx) => {
-                            if (line.includes("•")) {
-                              return (
-                                <li key={idx}>{line.replace("• ", "")}</li>
-                              );
-                            }
-                            return null;
-                          })}
-                        </ul>
-                      );
-                    }
-
-                    // Check if paragraph has numbered items
-                    if (paragraph.includes("️⃣")) {
-                      const lines = paragraph.split("\n");
-                      return (
-                        <ol key={index} className="faq__answer-list">
-                          {lines.map((line, idx) => {
-                            if (line.match(/^\d️⃣/)) {
-                              return (
-                                <li key={idx}>{line.replace(/^\d️⃣\s+/, "")}</li>
-                              );
-                            }
-                            return null;
-                          })}
-                        </ol>
-                      );
-                    }
-
-                    // Regular paragraph
-                    return (
-                      <p key={index} className="faq__answer-paragraph">
-                        {paragraph}
-                      </p>
-                    );
-                  })}
+                  {item.answer.split("\n\n").map((paragraph) => (
+                    <p key={paragraph} className="faq__answer-paragraph">
+                      {paragraph}
+                    </p>
+                  ))}
                 </div>
               </div>
             </div>
@@ -321,9 +237,9 @@ export default function FAQ() {
 
       {/* FOOTER CTA */}
       <div className="faq__footer">
-        <p className="faq__footer-text">Toujours des questions ?</p>
+        <p className="faq__footer-text">Il te reste une question ?</p>
         <Link href="/contact" className="faq__footer-button">
-          Aller à la page Contact →
+          M&apos;écrire
         </Link>
       </div>
     </section>

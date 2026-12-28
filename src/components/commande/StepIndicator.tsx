@@ -109,22 +109,22 @@ export default function StepIndicator({
         <span
           className={`step-indicator__label ${currentStep === 1 ? "active" : ""}`}
         >
-          Thématique
+          Histoire
         </span>
         <span
           className={`step-indicator__label ${currentStep === 2 ? "active" : ""}`}
         >
-          Matériaux
+          Matières
         </span>
         <span
           className={`step-indicator__label ${currentStep === 3 ? "active" : ""}`}
         >
-          Inspirations
+          Détails
         </span>
         <span
           className={`step-indicator__label ${currentStep === 4 ? "active" : ""}`}
         >
-          Coordonnées
+          Toi
         </span>
       </div>
     </div>

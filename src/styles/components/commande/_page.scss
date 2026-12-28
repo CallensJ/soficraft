@@ -11,12 +11,8 @@
 // ============================================================================
 
 .commande-page {
-    width: 100%;
-    max-width: $container-max-width;
-    margin: 0 auto;
     background-color: $color-neutral-bg;
-    // No top padding — the hero section is full-bleed and sits under the fixed navbar.
-    // The navbar is transparent over the dark hero, so links are visible without offset.
+    overflow-x: clip;
 }
 
 .commande-layout {
@@ -28,24 +24,13 @@
 // ============================================================================
 
 .commande-page__form-section {
-    width: 100%;
-    padding: $space-xl 0;
-    background-color: $color-neutral-bg;
-
-    @include respond-to('sm') {
-        padding: $space-lg 0;
-    }
+    padding-block: $space-xl;
+    border-top: 1px solid rgba($color-neutral-dark, 0.12);
 }
 
 .commande-page__faq-section {
-    width: 100%;
-    padding: $space-xl 0;
-    background-color: white;
-    border-top: 1px solid rgba($color-secondary-green, 0.1);
-
-    @include respond-to('sm') {
-        padding: $space-lg 0;
-    }
+    padding-block: $space-xl $space-3xl;
+    border-top: 1px solid rgba($color-neutral-dark, 0.12);
 }
 
 // ============================================================================

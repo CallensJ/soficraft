@@ -14,12 +14,45 @@
     min-height: 100vh;
     background-color: $color-neutral-dark;
     color: $color-neutral-light;
-    overflow-x: hidden; // Empêche scroll horizontal accidentel
+    overflow-x: clip; // Pas de défilement horizontal, sans bloquer position: sticky
 
     // ----------------------------------------------------------
     // Smooth scroll natif (complète GSAP ScrollSmoother si utilisé)
     // ----------------------------------------------------------
     scroll-behavior: smooth;
+}
+
+// ----------------------------------------------------------
+// Base de l'accueil, d'À propos et de la galerie : chaque section choisit ses couleurs et ses
+// marges. :where() garde la priorité aux classes des sections.
+// ----------------------------------------------------------
+:where(.page-home, .page-about, .gallery-page) {
+    h1,
+    h2,
+    h3 {
+        margin: 0;
+        color: inherit;
+        font-weight: 400; // Imperial Script n'existe pas en gras
+        letter-spacing: 0;
+    }
+
+    p,
+    ul li,
+    ol li {
+        margin: 0;
+        line-height: inherit;
+    }
+
+    ul,
+    ol {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    a {
+        color: inherit;
+    }
 }
 
 // ----------------------------------------------------------

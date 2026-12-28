@@ -1,0 +1,119 @@
+// ============================================================
+// À PROPOS : LE PARCOURS DE SOPHIE
+// ============================================================
+
+@use "../../abstracts/variables" as *;
+@use "../../abstracts/mixins" as *;
+
+.parcours {
+    background-color: #241c15;
+    color: $color-neutral-light;
+
+    &__contenu {
+        @include container;
+        padding-block: $space-3xl;
+
+        @include respond-to("2xl") {
+            max-width: 1440px;
+        }
+    }
+
+    &__cadre {
+        display: none;
+    }
+
+    &__chapitres {
+        display: grid;
+        gap: $space-4xl;
+    }
+
+    &__chapitre {
+        display: grid;
+        gap: $space-xl;
+
+        @include respond-to("lg") {
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 6rem;
+        }
+    }
+
+    &__photo {
+        position: relative;
+        aspect-ratio: 928 / 1036;
+        overflow: hidden;
+
+        img {
+            object-fit: cover;
+        }
+    }
+
+    &__texte {
+        max-width: 36rem;
+        font-size: clamp(1.25rem, 1.4vw, 1.4375rem);
+        font-weight: $fw-medium;
+        line-height: 1.6;
+
+        p + p {
+            margin-top: $space-md;
+        }
+    }
+
+    &__titre {
+        margin-bottom: $space-lg;
+        color: $color-primary-light;
+        font-family: $font-secondary;
+        font-size: clamp(2.75rem, 4.4vw, 4.5rem);
+        line-height: 1.1;
+    }
+
+    // ----------------------------------------------------------
+    // PHOTO FIXE (ordinateur, animations permises)
+    // ----------------------------------------------------------
+    &--fixe &__contenu {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6rem;
+        padding-block: 0;
+    }
+
+    &--fixe &__chapitres {
+        gap: 0;
+    }
+
+    &--fixe &__chapitre {
+        display: flex;
+        align-items: center;
+        min-height: 105svh;
+    }
+
+    &--fixe &__photo {
+        display: none;
+    }
+
+    &--fixe &__cadre {
+        position: sticky;
+        top: 0;
+        display: flex;
+        align-items: center;
+        height: 100svh;
+        padding-top: 5rem; // Hauteur du menu
+    }
+
+    &__vues {
+        position: relative;
+        width: 100%;
+        max-height: 80svh;
+        aspect-ratio: 928 / 1036;
+        overflow: hidden;
+    }
+
+    &__vue {
+        position: absolute;
+        inset: 0;
+
+        img {
+            object-fit: cover;
+        }
+    }
+}

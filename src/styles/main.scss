@@ -44,29 +44,22 @@
 @use "components/cards";
 @use "components/form";
 @use "components/modal";
-@use "components/homepage/hero";
-@use "components/homepage/univers";
-@use "components/homepage/collection";
-@use "components/homepage/mini-galerie";
-@use "components/homepage/final-cta";
-@use "components/about/heroAbout";
-@use "components/about/storytelling";
-@use "components/about/valeursSection";
-@use "components/about/ctaFinal";
+@use "components/homepage/naissance";
+@use "components/homepage/sophie";
+@use "components/homepage/mondes";
+@use "components/homepage/avant-commande";
+@use "components/homepage/fin-accueil";
+@use "components/common/ouverture";
+@use "components/about/parcours";
 //PAGE GALLERIE
-@use "components/gallery/hero-gallery";
-@use "components/gallery/gallery-intro";
-@use "components/gallery/collection-section";
-@use "components/gallery/collection-divider";
-@use "components/gallery/creation-item";
-@use "components/gallery/gallerycta";
+@use "components/gallery/galerie";
 
 // PAGE COMMANDE
 @use "components/commande/form-wizard";
 @use "components/commande/step-indicator";
 @use "components/commande/steps";
 @use "components/commande/page";
-@use "components/commande/introduction";
+@use "components/commande/deroule";
 @use "components/commande/faq";
 @use "components/commande/success-page";
 

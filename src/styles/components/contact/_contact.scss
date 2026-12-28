@@ -352,15 +352,6 @@
   background-color: $color-neutral-bg;
   overflow: hidden;
 
-  // Grain overlay (same as hero)
-  &::after {
-    content: '';
-    @include absolute-full;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
-    opacity: 0.04;
-    pointer-events: none;
-    z-index: 0;
-  }
 
   &__inner {
     position: relative;
@@ -386,15 +377,15 @@
 
   &__subtitle {
     font-family: $font-primary;
-    font-size: $fs-md;
-    color: $color-primary-dark;
+    font-size: 1.25rem;
+    color: $color-neutral-dark;
     line-height: $lh-relaxed;
   }
 
   &__demo {
     margin-top: $space-md;
     font-family: $font-primary;
-    font-size: $fs-base;
+    font-size: 1.1875rem;
     font-style: italic;
     color: $color-neutral-dark;
   }
@@ -418,8 +409,8 @@
     top: $space-md;
     left: 0;
     font-family: $font-primary;
-    font-size: $fs-base;
-    color: $color-primary-med;
+    font-size: 1.1875rem;
+    color: rgba($color-neutral-dark, 0.85);
     pointer-events: none;
     @include transition(all, $duration-fast);
     transform-origin: left top;
@@ -427,7 +418,7 @@
     // Floated state (when input has value or is focused)
     .contact-form__field--floated & {
       transform: translateY(-22px) scale(0.85);
-      color: $color-primary-dark;
+      color: $color-neutral-dark;
     }
 
     .contact-form__field--error & {
@@ -445,11 +436,11 @@
     width: 100%;
     background: transparent;
     border: none;
-    border-bottom: 1px solid $color-primary-med;
+    border-bottom: 1px solid rgba($color-neutral-dark, 0.5);
     border-radius: 0;
     padding: $space-md 0;
     font-family: $font-primary;
-    font-size: $fs-base;
+    font-size: 1.1875rem;
     color: $color-neutral-dark;
     outline: none;
     appearance: none;
@@ -468,7 +459,7 @@
     cursor: pointer;
 
     option[value=""] {
-      color: $color-primary-med;
+      color: rgba($color-neutral-dark, 0.85);
     }
   }
 
@@ -481,8 +472,8 @@
   &__counter {
     text-align: right;
     font-family: $font-primary;
-    font-size: $fs-sm;
-    color: $color-primary-med;
+    font-size: 1.0625rem;
+    color: rgba($color-neutral-dark, 0.85);
     margin-top: $space-xs;
 
     &--warning {
@@ -497,7 +488,7 @@
   // Error message
   &__error {
     font-family: $font-primary;
-    font-size: $fs-sm;
+    font-size: 1.0625rem;
     color: $color-error;
     margin-top: $space-xs;
   }
@@ -505,9 +496,9 @@
   // Help text
   &__help {
     font-family: $font-primary;
-    font-size: $fs-sm;
+    font-size: 1.0625rem;
     font-style: italic;
-    color: $color-primary-med;
+    color: rgba($color-neutral-dark, 0.85);
     margin-top: $space-xs;
   }
 
@@ -524,7 +515,7 @@
     gap: $space-md;
     cursor: pointer;
     font-family: $font-primary;
-    font-size: $fs-base;
+    font-size: 1.1875rem;
     color: $color-neutral-dark;
 
     input[type="checkbox"] {
@@ -542,8 +533,8 @@
     align-items: flex-start;
     gap: $space-md;
     font-family: $font-primary;
-    font-size: $fs-sm;
-    color: $color-primary-dark;
+    font-size: 1.0625rem;
+    color: $color-neutral-dark;
     line-height: $lh-relaxed;
 
     input[type="checkbox"] {
@@ -559,9 +550,9 @@
   // Group label (for checkboxes / radio groups)
   &__group-label {
     font-family: $font-primary;
-    font-size: $fs-base;
+    font-size: 1.1875rem;
     font-weight: $fw-medium;
-    color: $color-primary-dark;
+    color: $color-neutral-dark;
     margin-bottom: $space-sm;
     display: block;
   }
@@ -599,9 +590,9 @@
 
   &__text {
     font-family: $font-primary;
-    font-size: $fs-md;
+    font-size: 1.25rem;
     line-height: $lh-relaxed;
-    color: $color-primary-dark;
+    color: $color-neutral-dark;
     white-space: pre-line;
   }
 }

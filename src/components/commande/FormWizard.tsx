@@ -1,7 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import { useForm, FormProvider } from "react-hook-form";
+import { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import {
+  FormProvider,
+  useForm,
+  useFormContext,
+  type Resolver,
+} from "react-hook-form";
 import { yupResolver } from "@hookform/resolvers/yup";
 import * as yup from "yup";
 import gsap from "gsap";
@@ -49,24 +55,24 @@ const validationSchema = yup.object().shape({
     .string()
     .oneOf(
       ["elfique", "feerique", "dragon", "autre"],
-      "Sélectionne une thématique valide",
+      "Choisis une des quatre réponses",
     )
-    .required("Tu dois choisir une thématique pour continuer"),
+    .required("Choisis une réponse pour continuer"),
 
   materiaux: yup
     .array()
     .of(yup.string())
-    .min(1, "Sélectionne au moins un matériau")
-    .required("Au moins un matériau est requis"),
+    .min(1, "Choisis au moins une matière")
+    .required("Choisis au moins une matière"),
 
   images: yup.array().of(yup.mixed()),
 
   description: yup
     .string()
-    .max(500, "Oups, tu as dépassé les 500 caractères")
+    .max(500, "Ton texte dépasse 500 caractères")
     .test(
       "images-or-description",
-      "Tu dois uploader une image OU écrire une description",
+      "Ajoute une image ou écris quelques mots pour continuer",
       function (value) {
         const { images } = this.parent;
         return (
@@ -77,27 +83,27 @@ const validationSchema = yup.object().shape({
 
   nom: yup
     .string()
-    .required("Ton nom est requis")
-    .min(2, "Ton nom doit contenir au moins 2 caractères"),
+    .required("Il me manque ton prénom")
+    .min(2, "Ton prénom doit contenir au moins 2 caractères"),
 
   email: yup
     .string()
-    .email("Oups, cet email ne semble pas valide")
-    .required("Ton email est requis"),
+    .email("Cette adresse ne semble pas complète")
+    .required("Il me manque ton adresse email"),
 
   telephone: yup
     .string()
     .optional()
     .matches(/^[+]?[(]?[0-9]{1,4}[)]?([-\s.]?[0-9]{1,4}){2,6}$/, {
-      message: "Le format du téléphone ne semble pas valide",
+      message: "Ce numéro ne semble pas complet",
       excludeEmptyString: true,
     }),
 
   budgetApproximatif: yup
     .number()
-    .required("Tu dois sélectionner un budget")
-    .min(50, "Le budget minimum est 50€")
-    .max(1000, "Le budget maximum est 1000€"),
+    .required("Choisis un budget")
+    .min(50, "Le budget minimum est de 50 €")
+    .max(1000, "Le budget maximum est de 1 000 €"),
 
   consentDonnees: yup
     .boolean()
@@ -106,6 +112,29 @@ const validationSchema = yup.object().shape({
       "Coche cette case pour continuer",
     ),
 });
+
+// ============================================================================
+// THÈME CHOISI SUR L'ACCUEIL (/commande?theme=elfique)
+// ============================================================================
+
+const THEMES: FormDataCommande["thematique"][] = [
+  "elfique",
+  "feerique",
+  "dragon",
+  "autre",
+];
+
+function ThemeChoisi() {
+  const { setValue } = useFormContext<FormDataCommande>();
+  const demande = useSearchParams().get("theme");
+
+  useEffect(() => {
+    const theme = THEMES.find((t) => t === demande);
+    if (theme) setValue("thematique", theme);
+  }, [demande, setValue]);
+
+  return null;
+}
 
 // ============================================================================
 // FORM WIZARD COMPONENT
@@ -124,7 +153,9 @@ export default function FormWizard() {
   // ──────────────────────────────────────────────────────────────────────
 
   const methods = useForm<FormDataCommande>({
-    resolver: yupResolver(validationSchema) as any,
+    resolver: yupResolver(
+      validationSchema,
+    ) as unknown as Resolver<FormDataCommande>,
     mode: "onBlur",
     defaultValues: {
       thematique: undefined,
@@ -288,6 +319,11 @@ export default function FormWizard() {
       >
         <div className="form-wizard__steps" data-form-step>
           <FormProvider {...methods}>
+            {/* useSearchParams() nécessite Suspense */}
+            <Suspense fallback={null}>
+              <ThemeChoisi />
+            </Suspense>
+
             {/* STEP 1: THÉMATIQUE */}
             {currentStep === 1 && <Step1Thematic />}
 
@@ -311,7 +347,7 @@ export default function FormWizard() {
               className="form-wizard__button form-wizard__button--prev"
               aria-label="Étape précédente"
             >
-              ← Retour
+              Retour
             </button>
           )}
 
@@ -322,7 +358,7 @@ export default function FormWizard() {
               className="form-wizard__button form-wizard__button--next"
               aria-label="Étape suivante"
             >
-              Continuer →
+              Continuer
             </button>
           )}
 

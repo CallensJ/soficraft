@@ -1,0 +1,369 @@
+// ============================================================
+// ACCUEIL 1 ET 2 : ACCROCHE + NAISSANCE D'UN BIJOU
+// De base, les étapes s'empilent. La classe --fixe, posée en
+// JavaScript sur grand écran, garde l'image à l'écran.
+// ============================================================
+
+@use "../../abstracts/variables" as *;
+@use "../../abstracts/mixins" as *;
+
+$nuit: #1d1b18; // Brun presque noir, la nuit de l'atelier
+
+// ----------------------------------------------------------
+// Boutons de l'accueil, posés sur des images sombres
+// ----------------------------------------------------------
+.bouton-or {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: $space-sm $space-xl;
+    border-radius: $radius-md;
+    background-color: $color-primary-light;
+    color: $color-neutral-dark;
+    font-size: 1.25rem;
+    font-weight: $fw-semibold;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+        background-color: $color-neutral-light;
+        color: $color-neutral-dark;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $color-neutral-light;
+        outline-offset: 4px;
+    }
+}
+
+.lien-clair {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: $color-neutral-light;
+    font-size: 1.25rem;
+    font-weight: $fw-medium;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.35em;
+    transition: color 0.3s ease;
+
+    &:hover {
+        color: $color-primary-light;
+    }
+
+    &:focus-visible {
+        outline: 2px solid $color-primary-light;
+        outline-offset: 4px;
+    }
+}
+
+.naissance {
+    position: relative;
+    background-color: $nuit;
+    color: $color-neutral-light;
+
+    // ----------------------------------------------------------
+    // SCÈNE : les images
+    // ----------------------------------------------------------
+    &__scene {
+        position: absolute;
+        inset: 0;
+    }
+
+    &__cadre {
+        position: relative;
+        height: 100svh;
+        overflow: hidden;
+    }
+
+    &__vue {
+        position: absolute;
+        inset: 0;
+        display: none;
+
+        img {
+            object-fit: cover;
+        }
+
+        &--foret {
+            display: block;
+        }
+    }
+
+    // La lumière gagne entre les arbres à l'arrivée
+    &__lumiere {
+        position: absolute;
+        inset: 0;
+        background:
+            linear-gradient(to top, $nuit 0%, transparent 35%),
+            linear-gradient(rgba($nuit, 0.66), rgba($nuit, 0.66));
+
+        @include respond-to("lg") {
+            background:
+                linear-gradient(to bottom, rgba($nuit, 0.6) 0%, transparent 18%),
+                linear-gradient(to top, $nuit 0%, transparent 35%),
+                linear-gradient(
+                    90deg,
+                    rgba($nuit, 0.85) 0%,
+                    rgba($nuit, 0.75) 42%,
+                    rgba($nuit, 0.05) 80%
+                );
+        }
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-color: $nuit;
+            opacity: 0;
+            animation: lever-lumiere 2.8s ease-out;
+        }
+    }
+
+    &__voile {
+        position: absolute;
+        inset: 0;
+        background-color: rgba($nuit, 0.55);
+        opacity: 0;
+    }
+
+    // ----------------------------------------------------------
+    // ACCROCHE
+    // ----------------------------------------------------------
+    &__accroche {
+        @include container;
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-height: 100svh;
+        padding-block: 7rem $space-3xl;
+    }
+
+    &__accroche-texte {
+        max-width: 44rem;
+        animation: arrivee 0.9s ease-out both;
+    }
+
+    &__surtitre {
+        margin-bottom: $space-md;
+        color: $color-neutral-light;
+        font-size: 1.25rem;
+        font-weight: $fw-medium;
+    }
+
+    &__titre {
+        font-family: $font-secondary;
+        font-size: clamp(2.875rem, 6vw, 5.5rem);
+        line-height: 1.08;
+        text-wrap: balance;
+    }
+
+    &__intro {
+        max-width: 36rem;
+        margin-top: $space-lg;
+        font-size: clamp(1.25rem, 1.5vw, 1.5rem);
+        font-weight: $fw-medium;
+        line-height: 1.55;
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: $space-md $space-xl;
+        margin-top: $space-2xl;
+    }
+
+    // ----------------------------------------------------------
+    // ÉTAPES EMPILÉES
+    // ----------------------------------------------------------
+    &__etapes {
+        position: relative;
+    }
+
+    &__etape {
+        padding-bottom: $space-3xl;
+
+        &--histoire {
+            padding-top: $space-2xl;
+        }
+
+        @include respond-to("md") {
+            @include container;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: $space-3xl;
+
+            &--histoire {
+                grid-template-columns: 1fr;
+            }
+
+            &--etabli .naissance__etape-image {
+                order: 2;
+            }
+        }
+    }
+
+    &__etape-image {
+        position: relative;
+        aspect-ratio: 5 / 4;
+
+        img {
+            object-fit: cover;
+        }
+    }
+
+    &__etape--carnet .naissance__etape-image img {
+        object-position: 28% 50%;
+    }
+
+    &__etape--porte .naissance__etape-image img {
+        object-position: 50% 60%;
+    }
+
+    &__etape-texte {
+        max-width: 32rem;
+        padding: $space-xl $space-lg 0;
+        font-size: clamp(1.25rem, 1.6vw, 1.625rem);
+        font-weight: $fw-medium;
+        line-height: 1.5;
+
+        @include respond-to("md") {
+            padding: 0;
+        }
+    }
+
+    &__question {
+        margin-bottom: $space-lg;
+        font-family: $font-primary;
+        font-size: 1.25rem;
+        font-weight: $fw-medium;
+        line-height: 1.4;
+    }
+
+    &__etape-titre {
+        margin-bottom: $space-sm;
+        color: $color-primary-light;
+        font-family: $font-secondary;
+        font-size: clamp(2.5rem, 4vw, 3.75rem);
+        line-height: 1.1;
+    }
+
+    // ----------------------------------------------------------
+    // IMAGE FIXE (grand écran, animations acceptées)
+    // ----------------------------------------------------------
+    &--fixe &__cadre {
+        position: sticky;
+        top: 0;
+    }
+
+    &--fixe &__vue {
+        display: block;
+
+        // Dégradé du côté du texte
+        &::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+        }
+
+        &--foret::after {
+            content: none;
+        }
+
+        &--carnet::after {
+            background: linear-gradient(
+                270deg,
+                rgba($nuit, 0.94) 20%,
+                rgba($nuit, 0.7) 45%,
+                rgba($nuit, 0) 72%
+            );
+        }
+
+        &--etabli::after {
+            background: linear-gradient(
+                90deg,
+                rgba($nuit, 0.94) 15%,
+                rgba($nuit, 0.7) 38%,
+                rgba($nuit, 0) 60%
+            );
+        }
+
+        &--etabli img {
+            transform-origin: 58% 72%;
+        }
+
+        &--carnet img {
+            transform-origin: 33% 70%;
+        }
+
+        // Le bijou porté : la photo est verticale, elle garde la moitié droite
+        &--porte {
+            background-color: $nuit;
+
+            img {
+                left: auto !important;
+                right: 0;
+                width: 50% !important;
+                object-position: 50% 70%;
+            }
+
+            &::after {
+                background: linear-gradient(
+                    90deg,
+                    $nuit 50%,
+                    rgba($nuit, 0) 68%
+                );
+            }
+        }
+    }
+
+    &--fixe &__etape {
+        @include container;
+        display: flex;
+        align-items: center;
+        min-height: 130svh;
+        padding-block: 0;
+
+        &--carnet {
+            justify-content: flex-end;
+        }
+    }
+
+    &--fixe &__etape-image {
+        display: none;
+    }
+
+    &--fixe &__etape-texte {
+        max-width: 27rem;
+    }
+}
+
+@keyframes lever-lumiere {
+    from {
+        opacity: 0.7;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes arrivee {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .naissance__accroche-texte,
+    .naissance__lumiere::after {
+        animation: none;
+    }
+}

@@ -62,43 +62,7 @@ export default function SuccessPage() {
         0.3,
       );
     }
-
-    // Confetti-like particle effect (optional)
-    createConfetti();
   }, []);
-
-  // ──────────────────────────────────────────────────────────────────────
-  // CONFETTI EFFECT
-  // ──────────────────────────────────────────────────────────────────────
-
-  const createConfetti = () => {
-    const container = containerRef.current;
-    if (!container) return;
-
-    const particleCount = 30;
-    const particles: HTMLElement[] = [];
-
-    for (let i = 0; i < particleCount; i++) {
-      const particle = document.createElement("div");
-      particle.className = "success-page__confetti";
-      particle.textContent = ["✨", "💚", "🌿", "✨"][i % 4];
-      container.appendChild(particle);
-      particles.push(particle);
-
-      const xStart = Math.random() * 100 - 50;
-      const duration = 2 + Math.random() * 1;
-      const delay = Math.random() * 0.3;
-
-      gsap.to(particle, {
-        x: xStart * 2,
-        y: window.innerHeight + 100,
-        opacity: 0,
-        duration: duration,
-        delay: delay,
-        ease: "power1.in",
-      });
-    }
-  };
 
   // ──────────────────────────────────────────────────────────────────────
   // RENDER
@@ -151,13 +115,13 @@ export default function SuccessPage() {
           href="/"
           className="success-page__button success-page__button--primary"
         >
-          ← Revenir à l&apos;accueil
+          Revenir à l&apos;accueil
         </Link>
         <Link
           href="/galerie"
           className="success-page__button success-page__button--secondary"
         >
-          Découvrir la galerie →
+          Voir la galerie
         </Link>
       </div>
     </div>

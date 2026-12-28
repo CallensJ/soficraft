@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { prefersReducedMotion } from "../../lib/motion";
@@ -23,10 +22,6 @@ const navLinks = [
 ];
 
 export default function Navbar() {
-  const pathname = usePathname();
-  // Pages where the initial hero background is light (cream) — links need dark color
-  const hasLightHero = ["/a-propos", "/contact"].includes(pathname);
-
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
   const menuOverlayRef = useRef<HTMLDivElement>(null);
@@ -146,7 +141,7 @@ export default function Navbar() {
   return (
     <header
       ref={headerRef}
-      className={`header${hasLightHero ? " header--light-hero" : ""}${isMenuOpen ? " header--menu-open" : ""}`}
+      className={`header${isMenuOpen ? " header--menu-open" : ""}`}
     >
       <nav className="nav" aria-label="Navigation principale">
         <div className="nav__container">
@@ -215,7 +210,7 @@ export default function Navbar() {
             className="btn btn-primary btn-lg"
             onClick={closeMenu}
           >
-            Commander sur-mesure
+            Commander sur mesure
           </Link>
         </div>
       </div>

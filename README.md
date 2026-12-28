@@ -1,8 +1,8 @@
-# Soficraft — Site vitrine pour créatrice de bijoux
+# Soficraft, site vitrine d'une créatrice de bijoux imaginaire
 
 > Projet portfolio développé pour **[JohanWebStudio](https://johanwebstudio.fr)**.  
-> Site immersif et narratif mettant en valeur le travail artisanal d'une créatrice de bijoux  
-> à travers une expérience web sensorielle pilotée par le scroll.
+> Projet conceptuel : Sophie et ses bijoux n'existent pas, et les formulaires sont des démonstrations  
+> qui n'envoient rien. Le site raconte, au fil du défilement, comment un souvenir devient un bijou.
 
 [![Live](https://img.shields.io/badge/Live-soficraft.vercel.app-B9765C?style=flat&logo=vercel&logoColor=white)](https://soficraft.vercel.app)
 ![TypeScript](https://img.shields.io/badge/TypeScript-45.1%25-3178C6?style=flat&logo=typescript&logoColor=white)
@@ -14,10 +14,11 @@
 
 | Catégorie | Technologie |
 |-----------|------------|
-| Framework | Next.js 15 (App Router) |
+| Framework | Next.js 16 (App Router), React 19 |
 | Langage | TypeScript |
 | Styling | Sass (architecture 7-1, BEM) |
-| Animations | GSAP (ScrollTrigger, timelines) |
+| Animations | GSAP (ScrollTrigger), Lenis |
+| Formulaires | React Hook Form, Yup, Zod |
 | Déploiement | Vercel |
 
 ---
@@ -27,20 +28,22 @@
 ```
 soficraft/
 ├── src/
-│   └── app/          # Pages et layouts (App Router)
+│   ├── app/          # Pages, sitemap et image de partage (App Router)
+│   ├── components/   # Composants, rangés par page
+│   ├── data/         # Les dix bijoux de la galerie
+│   └── styles/       # Sass, architecture 7-1
 └── public/           # Assets statiques (images, fonts)
 ```
 
 ---
 
-## ✨ Features
+## ✨ Points forts
 
-- **Scroll storytelling** — narration visuelle pilotée par le scroll via GSAP ScrollTrigger
-- **Animations avancées** — parallax, révélations, timelines séquencées
-- **Design premium artisanal** — typographie soignée, palette raffinée, espacements généreux
-- **CSS/Sass custom** — zéro framework UI, design 100% sur mesure
-- **Responsive mobile-first**
-- **Performances optimisées** — Next.js SSR, images optimisées
+- **Récit au défilement** : sur l'accueil, un souvenir devient un croquis, du métal, puis un bijou
+- **Commande en quatre étapes** : validation par étape, ajout d'images, thème repris depuis l'accueil
+- **Mouvement réduit respecté** : tout le contenu reste visible sans animation
+- **Sass sur mesure** : aucun framework d'interface
+- **Adapté au mobile et au clavier**
 
 ---
 
